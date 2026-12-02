@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://leonelnv.github.io/sitemap.xml
+Sitemap: https://leonelnv.com/sitemap.xml
