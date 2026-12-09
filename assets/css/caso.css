@@ -349,9 +349,114 @@ tbody tr:nth-child(even) {
   background: color-mix(in srgb, var(--tag-bg) 45%, transparent);
 }
 
-td.num {
+td.num,
+th.num {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+.table-note {
+  margin: -8px 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Diagrama de flujo vertical en HTML (responsivo y traducible) --------------
+   <ol class="flow">
+     <li class="flow-step"> título + descripción </li>
+     <li class="flow-branch"> dos .flow-step lado a lado </li>
+   </ol>
+   -------------------------------------------------------------------------- */
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 20px 16px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--code-bg);
+}
+
+.case-section .flow > li + li {
+  margin-top: 30px;
+}
+
+.flow > li {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+}
+
+.flow > li:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.flow > li.flow-branch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 560px;
+}
+
+.flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.flow-step--decision {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+}
+
+.flow-step--end {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--paper));
+}
+
+.flow-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.flow-desc {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.flow-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+figure > a {
+  display: block;
+}
+
+figure > a:hover img {
+  border-color: var(--accent);
 }
 
 /* Despliegue: dos columnas --------------------------------------------------- */

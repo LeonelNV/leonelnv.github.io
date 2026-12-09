@@ -32,6 +32,7 @@
 
     "status.prod": "In production · Government of Nayarit",
     "status.demo": "Live demo",
+    "status.done": "Completed",
     "status.dev": "In development",
   };
 

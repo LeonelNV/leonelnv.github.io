@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leonel Navarro Valades — Ingeniero de software · Machine Learning aplicado</title>
-  <meta name="description" content="Portafolio de Leonel Navarro Valades, ingeniero de software. Proyectos de Machine Learning aplicado al sector público: extracción de datos de documentos, RAG y más." />
+  <meta name="description" content="Portafolio de Leonel Navarro Valades, ingeniero de software. Proyectos de Machine Learning aplicado: extracción de datos de documentos oficiales y un tutor de inglés por voz con LLM." />
   <meta name="author" content="Leonel Navarro Valades" />
   <link rel="canonical" href="https://leonelnv.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Leonel Navarro Valades — Ingeniero de software · Machine Learning aplicado" />
-  <meta property="og:description" content="Proyectos de Machine Learning aplicado al sector público: extracción de datos de documentos, RAG y más." />
+  <meta property="og:description" content="Proyectos de Machine Learning aplicado: extracción de datos de documentos oficiales y un tutor de inglés por voz con LLM." />
   <meta property="og:url" content="https://leonelnv.com/" />
   <meta property="og:image" content="https://leonelnv.com/assets/img/retrato.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232453a6'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3ELN%3C/text%3E%3C/svg%3E" />
@@ -115,6 +115,7 @@
         4. Estado: usa una de estas insignias (y su clave i18n común):
            <span class="badge badge--prod" data-i18n="status.prod">En producción · Gobierno de Nayarit</span>
            <span class="badge badge--demo" data-i18n="status.demo">Demo en vivo</span>
+           <span class="badge badge--done" data-i18n="status.done">Terminado</span>
            <span class="badge badge--dev"  data-i18n="status.dev">En desarrollo</span>
         5. Links: pon la URL en href. Los links con href="" se ocultan solos.
       -->
@@ -123,29 +124,26 @@
         <!-- Proyecto 1 -->
         <article class="card project-card" aria-labelledby="p1-title">
           <div class="card-media">
-            <div class="card-media-placeholder">
-              <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
-              <span class="todo" data-i18n="p.imageTodo">TODO: captura o GIF</span>
-            </div>
+            <img src="/assets/img/proyectos/extraccion-documentos/tarjeta.jpg" alt="Una constancia de CURP y un recibo de agua sintéticos, fotografiados, con marca de agua MUESTRA / SPECIMEN" data-i18n-attr="alt:p1.imageAlt" width="960" height="540" loading="lazy" />
           </div>
           <div class="card-body">
-            <span class="badge badge--dev" data-i18n="status.dev">En desarrollo</span>
+            <span class="badge badge--done" data-i18n="status.done">Terminado</span>
             <div>
               <h3 class="card-title" id="p1-title" data-i18n="p1.title">Extracción de datos de documentos oficiales</h3>
-              <p class="card-subtitle" data-i18n="p1.subtitle">OCR + LLM vs. modelos de documentos</p>
+              <p class="card-subtitle" data-i18n="p1.subtitle">OCR + reglas, LLM, modelo de visión y Donut, comparados</p>
             </div>
-            <p class="card-problem"><span class="todo" data-i18n="p1.problem">TODO: el problema que resuelve, en una línea.</span></p>
+            <p class="card-problem" data-i18n="p1.problem">Prellena el alta de la Firma Electrónica Avanzada desde CURP, INE, constancia fiscal y comprobante de domicilio, y marca lo que hay que revisar.</p>
             <p class="card-metric">
               <span class="card-metric-label" data-i18n="p.metricLabel">Métrica principal</span>
-              <span class="card-metric-value"><span class="todo" data-i18n="p1.metric">TODO: métrica principal</span></span>
+              <span class="card-metric-value" data-i18n="p1.metric">93.3% de formularios exactos sin costo por documento; 0 errores ocultos con Qwen3-VL (test sintético)</span>
             </p>
             <ul class="tags" aria-label="Stack">
-              <li>OCR</li><li>LLM</li><li class="todo" data-i18n="p.stackTodo">TODO: stack</li>
+              <li>Python</li><li>Tesseract</li><li>OpenCV</li><li>Amazon Bedrock</li><li>Donut</li><li>FastAPI</li><li>Docker</li>
             </ul>
             <div class="card-links">
-              <!-- TODO: URL del repositorio y de la demo -->
+              <!-- Demo: cuando el Space de Hugging Face esté publicado, pon su URL en el href -->
               <a href="/proyectos/extraccion-documentos/"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="p.caseStudy">Caso de estudio</span></a>
-              <a href="" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="p.repo">Repositorio</span></a>
+              <a href="https://github.com/LeonelNV/extraccion-documentos-mx" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="p.repo">Repositorio</span></a>
               <a href="" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="p.demo">Demo</span></a>
               <span class="card-links-empty" data-i18n="p.noLinks">Links próximamente</span>
             </div>
@@ -155,26 +153,26 @@
         <!-- Proyecto 2 -->
         <article class="card project-card" aria-labelledby="p2-title">
           <div class="card-media">
-            <div class="card-media-placeholder">
-              <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
-              <span class="todo" data-i18n="p.imageTodo">TODO: captura o GIF</span>
-            </div>
+            <img src="/assets/img/proyectos/english-teacher/tarjeta.png" alt="Aria, el avatar 2D del tutor: una joven ilustrada de cabello oscuro y suéter lila, sonriendo mientras habla" data-i18n-attr="alt:p2.imageAlt" width="960" height="540" loading="lazy" />
           </div>
           <div class="card-body">
             <span class="badge badge--dev" data-i18n="status.dev">En desarrollo</span>
-            <h3 class="card-title" id="p2-title" data-i18n="p2.title">Asistente RAG sobre normatividad de firma electrónica</h3>
-            <p class="card-problem"><span class="todo" data-i18n="p2.problem">TODO: el problema que resuelve, en una línea.</span></p>
+            <div>
+              <h3 class="card-title" id="p2-title">EnglishTeacher</h3>
+              <p class="card-subtitle" data-i18n="p2.subtitle">Tutor de inglés por voz con avatar 2D</p>
+            </div>
+            <p class="card-problem" data-i18n="p2.problem">Practicar inglés hablado como en una llamada con Aria, que responde por voz en tiempo casi real, cambia de expresión con cada oración, espera si haces una pausa a media frase y deja que la interrumpas. Siguiente fase: el analizador de errores y el perfil de aprendizaje.</p>
             <p class="card-metric">
               <span class="card-metric-label" data-i18n="p.metricLabel">Métrica principal</span>
-              <span class="card-metric-value"><span class="todo" data-i18n="p2.metric">TODO: métrica principal</span></span>
+              <span class="card-metric-value" data-i18n="p2.metric">Primer audio de 0.9 a 1.4 s después del turno (p50 en el servidor, según el modelo de Whisper) en una GTX 1660 Super; barge-in en 190 ms</span>
             </p>
             <ul class="tags" aria-label="Stack">
-              <li>RAG</li><li>LLM</li><li class="todo" data-i18n="p.stackTodo">TODO: stack</li>
+              <li>React</li><li>TypeScript</li><li>FastAPI</li><li>WebSockets</li><li>Silero VAD</li><li>faster-whisper</li><li>Kokoro</li><li>Gemini</li><li>Ollama</li><li>Amazon Bedrock</li>
             </ul>
             <div class="card-links">
-              <!-- TODO: URL del caso de estudio, repositorio y demo -->
+              <!-- Caso de estudio y demo: pon su URL en el href cuando existan (los links con href="" se ocultan) -->
               <a href=""><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="p.caseStudy">Caso de estudio</span></a>
-              <a href="" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="p.repo">Repositorio</span></a>
+              <a href="https://github.com/LeonelNV/EnglishTeacher" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="p.repo">Repositorio</span></a>
               <a href="" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="p.demo">Demo</span></a>
               <span class="card-links-empty" data-i18n="p.noLinks">Links próximamente</span>
             </div>
