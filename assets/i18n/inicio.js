@@ -5,7 +5,7 @@
  */
 
 window.I18N_EN = {
-  "meta.title": "Leonel Navarro Valades — Software Engineer · Applied Machine Learning",
+  "meta.title": "Leonel Navarro Valades — Software Engineer · AI",
   "meta.description": "Portfolio of Leonel Navarro Valades, software engineer. Applied Machine Learning projects: data extraction from official documents and an LLM-powered voice English tutor.",
 
   "hero.role": "Software Engineer · Full-stack · AWS · Machine Learning",
