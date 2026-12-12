@@ -8,8 +8,8 @@ window.I18N_EN = {
   "meta.title": "Leonel Navarro Valades — Software Engineer · Applied Machine Learning",
   "meta.description": "Portfolio of Leonel Navarro Valades, software engineer. Applied Machine Learning projects: data extraction from official documents and an LLM-powered voice English tutor.",
 
-  "hero.role": "Software Engineer · Applied Machine Learning for the public sector",
-  "hero.lead": "TODO: a one-line description of you and what you do.",
+  "hero.role": "Software Engineer · Full-stack · AWS · Machine Learning",
+  "hero.lead": "I build end-to-end aplications and apply AI/ML solutions to concrete problems, measuring what works before aplying.",
   "hero.ctaProjects": "View projects",
   "hero.ctaCv": "Download résumé",
 

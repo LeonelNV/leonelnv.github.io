@@ -37,8 +37,8 @@ window.I18N_EN = {
   "edu2.title": "Diploma in Video Game and Virtual Reality Development with Unity",
   "edu2.org": "Universidad Anáhuac Mayab",
 
-  "proj1.title": "Unity Play portfolio",
-  "proj1.desc": "A collection of games and interactive experiences built with Unity and C#, playable in the browser.",
+  "proj1.title": "Leonelnv.com",
+  "proj1.desc": "My online portfolio: web applications with built-in AI. Each project covers the problem it solves, the technical decisions and the measured results.",
 
   "sk.backend": "Backend & data",
   "sk.cloud": "Cloud (AWS)",
