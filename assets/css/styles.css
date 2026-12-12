@@ -1,0 +1,525 @@
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+
+:root {
+  --bg: #f3f4f6;
+  --paper: #ffffff;
+  --text: #16191f;
+  --text-2: #3d4450;
+  --muted: #6b7380;
+  --border: #e3e6ea;
+  --accent: #2453a6;
+  --accent-soft: #eaf0fa;
+  --tag-bg: #f4f5f7;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .06);
+
+  --radius: 14px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1015;
+    --paper: #151a21;
+    --text: #e8ebef;
+    --text-2: #c3c9d2;
+    --muted: #8d96a3;
+    --border: #262d37;
+    --accent: #84a9ec;
+    --accent-soft: #1b2638;
+    --tag-bg: #1c222b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d1015;
+  --paper: #151a21;
+  --text: #e8ebef;
+  --text-2: #c3c9d2;
+  --muted: #8d96a3;
+  --border: #262d37;
+  --accent: #84a9ec;
+  --accent-soft: #1b2638;
+  --tag-bg: #1c222b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding: 72px 16px 32px;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==========================================================================
+   Toolbar
+   ========================================================================== */
+
+.toolbar {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--text-2);
+  font: 600 13px/1 var(--font);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+  transition: border-color .15s, color .15s, background .15s;
+}
+
+.tb-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+a.tb-btn:hover {
+  text-decoration: none;
+}
+
+.tb-icon {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.tb-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.tb-primary:hover {
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+:root[data-theme="dark"] .tb-primary,
+:root[data-theme="dark"] .tb-primary:hover {
+  color: #0d1015;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tb-primary,
+  :root:not([data-theme="light"]) .tb-primary:hover {
+    color: #0d1015;
+  }
+}
+
+/* Icono de tema: luna en claro, sol en oscuro */
+.icon-sun { display: none; }
+:root[data-theme="dark"] .icon-sun { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-sun { display: block; }
+  :root:not([data-theme="light"]) .icon-moon { display: none; }
+}
+
+/* ==========================================================================
+   Componentes compartidos
+   ========================================================================== */
+
+/* Título de sección con línea ----------------------------------------------- */
+
+.section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section > h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Enlace externo con icono -------------------------------------------------- */
+
+.ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+.ext .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
+.ext:hover {
+  color: var(--accent);
+}
+
+/* Tags ---------------------------------------------------------------------- */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags li {
+  padding: 3px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-2);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Pie ----------------------------------------------------------------------- */
+
+.page-footer {
+  max-width: 960px;
+  margin: 20px auto 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Responsive (base)
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  body {
+    padding-top: 64px;
+    font-size: 14.5px;
+  }
+
+  .toolbar {
+    top: 12px;
+    right: 12px;
+  }
+
+  .tb-primary span {
+    display: none;
+  }
+
+  .tb-primary {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Páginas del portafolio (inicio, casos de estudio, 404)
+   Usan <body class="has-header"> con barra de navegación superior
+   en lugar de la toolbar flotante del CV.
+   ========================================================================== */
+
+:root {
+  --ok: #1a7f4b;
+  --warn: #a15c00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ok: #5cc58f;
+    --warn: #f0b45a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ok: #5cc58f;
+  --warn: #f0b45a;
+}
+
+body.has-header {
+  padding: 0 0 32px;
+}
+
+.page {
+  max-width: 960px;
+  margin: 32px auto 0;
+  padding: 0 16px;
+}
+
+body.has-header .page-footer {
+  padding: 0 16px;
+}
+
+/* Barra de navegación ------------------------------------------------------ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.site-nav a:hover {
+  background: var(--tag-bg);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.site-tools {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+/* Botones ------------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--text-2);
+  font: 600 14px/1 var(--font);
+  transition: border-color .15s, color .15s, filter .15s;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .btn-primary:hover {
+  color: #0d1015;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary,
+  :root:not([data-theme="light"]) .btn-primary:hover {
+    color: #0d1015;
+  }
+}
+
+/* Insignia de estado --------------------------------------------------------
+   .badge--prod  En producción
+   .badge--demo  Demo en vivo
+   .badge--done  Terminado
+   .badge--dev   En desarrollo
+   -------------------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--badge, var(--muted));
+  background: color-mix(in srgb, var(--badge, var(--muted)) 12%, transparent);
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge--prod { --badge: var(--ok); }
+.badge--demo { --badge: var(--accent); }
+.badge--done { --badge: var(--ok); }
+.badge--dev  { --badge: var(--warn); }
+
+/* Contenido pendiente -------------------------------------------------------
+   Todo lo marcado con .todo es un hueco que hay que llenar.
+   Busca "TODO:" en el repo para encontrarlos.
+   -------------------------------------------------------------------------- */
+
+.todo {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  outline: 1px dashed color-mix(in srgb, var(--warn) 60%, transparent);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+.tags li.todo {
+  color: var(--warn);
+  background: transparent;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--warn) 60%, transparent);
+  outline: 0;
+}
+
+@media (max-width: 600px) {
+  .site-header-inner {
+    padding: 8px 12px;
+  }
+
+  .site-nav a {
+    padding: 6px 7px;
+    font-size: 13.5px;
+  }
+
+  .site-nav .nav-label-optional {
+    display: none;
+  }
+}
+
+/* Tarjeta ------------------------------------------------------------------- */
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Pie con links -------------------------------------------------------------- */
+
+.site-footer {
+  margin-top: 40px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  margin-top: 6px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}

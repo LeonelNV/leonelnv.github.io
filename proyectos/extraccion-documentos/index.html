@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<!-- Caso de estudio creado a partir de /proyectos/_plantilla/. Ver instrucciones ahí. -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extracción de datos de documentos oficiales — Leonel Navarro Valades</title>
+  <meta name="description" content="Caso de estudio: prellenar un formulario de alta desde CURP, INE, constancia fiscal y comprobante de domicilio. Comparación de OCR + reglas, OCR + LLM, un modelo de visión y Donut sobre datos sintéticos." />
+  <meta name="author" content="Leonel Navarro Valades" />
+  <link rel="canonical" href="https://leonelnv.com/proyectos/extraccion-documentos/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Extracción de datos de documentos oficiales — Leonel Navarro Valades" />
+  <meta property="og:description" content="Prellenar un formulario de alta desde CURP, INE, constancia fiscal y comprobante de domicilio, sin esconder errores. OCR + reglas, LLM, modelo de visión y Donut, comparados sobre datos sintéticos." />
+  <meta property="og:url" content="https://leonelnv.com/proyectos/extraccion-documentos/" />
+  <meta property="og:image" content="https://leonelnv.com/assets/img/proyectos/extraccion-documentos/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232453a6'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3ELN%3C/text%3E%3C/svg%3E" />
+
+  <!-- Aplica el tema guardado antes de pintar, para evitar parpadeo -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/caso.css" />
+  <script src="/assets/i18n/caso.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="/assets/js/common.js" defer></script>
+</head>
+<body class="has-header">
+
+  <!-- Iconos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.1.3-2.4 0-3.5 0 0-1 0-3 1.5a10.4 10.4 0 0 0-6 0C8 2 7 2 7 2c-.3 1.1-.3 2.4 0 3.5A5.4 5.4 0 0 0 6 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1-.8 1.6-.2.6-.3 1.2-.2 1.9v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <nav class="site-nav" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.main">
+        <ul>
+          <li><a href="/" data-i18n="nav.home">Inicio</a></li>
+          <li><a href="/#proyectos" aria-current="page" data-i18n="nav.projects">Proyectos</a></li>
+          <li><a href="/cv/" data-i18n="nav.cv">CV</a></li>
+          <li><a href="https://github.com/LeonelNV" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="nav-label-optional">GitHub</span></a></li>
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <button type="button" class="tb-btn" id="lang-toggle" aria-label="Switch to English">EN</button>
+        <button type="button" class="tb-btn tb-icon" id="theme-toggle" aria-label="Cambiar tema">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <a class="back-link" href="/#proyectos" data-i18n="cs.back">← Todos los proyectos</a>
+
+    <div class="case-layout">
+
+      <nav class="toc" aria-label="Índice" data-i18n-attr="aria-label:cs.tocAria">
+        <p class="toc-title" data-i18n="cs.toc">Contenido</p>
+        <ol>
+          <li><a href="#resumen" data-i18n="cs.h.summary">Resumen</a></li>
+          <li><a href="#problema" data-i18n="cs.h.problem">Problema y contexto</a></li>
+          <li><a href="#solucion" data-i18n="cs.h.solution">Solución y arquitectura</a></li>
+          <li><a href="#datos" data-i18n="cs.h.data">Datos</a></li>
+          <li><a href="#experimentos" data-i18n="cs.h.experiments">Experimentos</a></li>
+          <li><a href="#resultados" data-i18n="cs.h.results">Resultados</a></li>
+          <li><a href="#despliegue" data-i18n="cs.h.deployment">Despliegue</a></li>
+          <li><a href="#lecciones" data-i18n="cs.h.lessons">Lecciones y siguientes pasos</a></li>
+        </ol>
+      </nav>
+
+      <article class="card case-article">
+
+        <header class="case-header">
+          <!-- Estado: badge--prod (status.prod) · badge--demo (status.demo) · badge--done (status.done) · badge--dev (status.dev) -->
+          <span class="badge badge--done" data-i18n="status.done">Terminado</span>
+          <h1><span data-i18n="pr.title">Extracción de datos de documentos oficiales</span></h1>
+          <p class="case-subtitle"><span data-i18n="pr.subtitle">Prellenar un formulario de alta desde CURP, INE, constancia fiscal y comprobante de domicilio, sin esconder errores.</span></p>
+        </header>
+
+        <!-- 1. Resumen -->
+        <section class="summary-box case-section" id="resumen" aria-labelledby="h-resumen">
+          <h2 id="h-resumen" data-i18n="cs.h.summary">Resumen</h2>
+          <dl class="summary-list">
+            <dt data-i18n="cs.sum.problem">Problema</dt>
+            <dd data-i18n="pr.sum.problem">Para dar de alta a una persona en la Firma Electrónica Avanzada (FEA) se capturan a mano 14 datos que ya vienen en los 4 documentos que sube. El sistema los extrae, los valida y prellena el formulario; la persona solo revisa y confirma.</dd>
+
+            <dt data-i18n="cs.sum.role">Rol</dt>
+            <dd data-i18n="pr.sum.role">Proyecto individual, de principio a fin: generador de datos sintéticos, extractores, evaluación, fine-tuning, API y demo.</dd>
+
+            <dt data-i18n="cs.sum.stack">Stack</dt>
+            <dd>
+              <ul class="tags">
+                <li>Python</li><li>Tesseract</li><li>OpenCV</li><li>scikit-learn</li>
+                <li>Amazon Bedrock</li><li>Qwen3-VL</li><li>Donut</li><li>PyTorch</li>
+                <li>FastAPI</li><li>pydantic</li><li>Docker</li><li>Gradio</li>
+              </ul>
+            </dd>
+
+            <dt data-i18n="cs.sum.status">Estado</dt>
+            <dd><span class="badge badge--done" data-i18n="status.done">Terminado</span></dd>
+
+            <dt data-i18n="cs.sum.links">Links</dt>
+            <dd class="summary-links">
+              <!-- Demo: cuando el Space de Hugging Face esté publicado, pon su URL en el href (los links con href="" se ocultan). -->
+              <a href="https://github.com/LeonelNV/extraccion-documentos-mx" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="cs.repo">Repositorio</span></a>
+              <a href="" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="cs.demo">Demo</span></a>
+              <span class="summary-links-empty" data-i18n="cs.noLinks">Links próximamente</span>
+            </dd>
+          </dl>
+        </section>
+
+        <!-- 2. Problema y contexto -->
+        <section class="case-section prose" id="problema" aria-labelledby="h-problema">
+          <h2 id="h-problema" data-i18n="cs.h.problem">Problema y contexto</h2>
+          <p data-i18n="pr.problem.p1">Para dar de alta a una persona en un trámite de firma electrónica avanzada se captura a mano un formulario de 14 datos (CURP, RFC, nombre, fecha de nacimiento, nacionalidad y domicilio) y se suben 4 documentos: CURP, INE, Constancia de Situación Fiscal (CSF) y comprobante de domicilio. Los datos ya están en los documentos. Este proyecto invierte el orden: la persona sube primero los documentos y el sistema extrae, valida y prellena el formulario.</p>
+          <p data-i18n="pr.problem.p2">Leer un PDF digital es fácil. Lo difícil es:</p>
+          <ul>
+            <li><strong data-i18n="pr.problem.li1a">Escaneos y fotos de celular,</strong> <span data-i18n="pr.problem.li1b">con desenfoque, perspectiva y luz desigual.</span></li>
+            <li><strong data-i18n="pr.problem.li2a">Comprobantes de domicilio</strong> <span data-i18n="pr.problem.li2b">de muchas empresas, cada una con su propio diseño.</span></li>
+            <li><strong data-i18n="pr.problem.li3a">No esconder errores:</strong> <span data-i18n="pr.problem.li3b">un dato mal leído que nadie revisa termina en un registro oficial.</span></li>
+            <li><strong data-i18n="pr.problem.li4a">Privacidad:</strong> <span data-i18n="pr.problem.li4b">son documentos de identidad. El repositorio solo usa datos sintéticos y la API no guarda nada.</span></li>
+          </ul>
+          <p data-i18n="pr.problem.p3">Por eso la métrica principal no es solo la exactitud, sino cuántos de los errores quedan marcados para que la persona los revise.</p>
+        </section>
+
+        <!-- 3. Solución y arquitectura -->
+        <section class="case-section prose" id="solucion" aria-labelledby="h-solucion">
+          <h2 id="h-solucion" data-i18n="cs.h.solution">Solución y arquitectura</h2>
+          <p data-i18n="pr.solution.p1">Un router revisa cada PDF: si tiene capa de texto (la CURP y la CSF casi siempre la tienen), se lee directo con reglas, sin ML. Si es un escaneo o una foto, pasa a un extractor de imagen. Un clasificador (TF-IDF + regresión logística) confirma qué documento es. Lo leído se normaliza y se valida, y al final se fusiona en un solo formulario por persona.</p>
+
+          <figure>
+            <ol class="flow" aria-label="Diagrama del flujo de extracción" data-i18n-attr="aria-label:pr.flow.aria">
+              <li class="flow-step">
+                <span class="flow-title" data-i18n="pr.flow.in">4 PDFs por persona</span>
+                <span class="flow-desc" data-i18n="pr.flow.inDesc">CURP, INE, constancia fiscal y comprobante de domicilio</span>
+              </li>
+              <li class="flow-step flow-step--decision">
+                <span class="flow-title" data-i18n="pr.flow.router">Router: ¿tiene capa de texto?</span>
+              </li>
+              <li class="flow-branch">
+                <div class="flow-step">
+                  <span class="flow-label" data-i18n="pr.flow.yes">Sí</span>
+                  <span class="flow-title" data-i18n="pr.flow.text">Parsers sobre el texto</span>
+                  <span class="flow-desc" data-i18n="pr.flow.textDesc">Reglas, sin ML: exacto, rápido y gratis</span>
+                </div>
+                <div class="flow-step">
+                  <span class="flow-label" data-i18n="pr.flow.no">No: escaneo o foto</span>
+                  <span class="flow-title" data-i18n="pr.flow.image">Extractor de imagen</span>
+                  <span class="flow-desc" data-i18n="pr.flow.imageDesc">A: OCR + reglas · B: OCR + LLM · C1: modelo de visión · C2: Donut</span>
+                </div>
+              </li>
+              <li class="flow-step">
+                <span class="flow-title" data-i18n="pr.flow.validate">Clasificación, normalización y validación</span>
+                <span class="flow-desc" data-i18n="pr.flow.validateDesc">Dígitos verificadores de CURP y RFC, fechas y catálogo de códigos postales de SEPOMEX</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-title" data-i18n="pr.flow.fuse">Fusión por persona</span>
+                <span class="flow-desc" data-i18n="pr.flow.fuseDesc">Prioridades por campo y cruces entre documentos</span>
+              </li>
+              <li class="flow-step flow-step--end">
+                <span class="flow-title" data-i18n="pr.flow.out">Formulario prellenado</span>
+                <span class="flow-desc" data-i18n="pr.flow.outDesc">Valor, documento de origen, confianza y advertencias. La persona revisa y confirma.</span>
+              </li>
+            </ol>
+            <figcaption data-i18n="pr.solution.caption">Figura 1. Flujo de un documento, de la subida al formulario prellenado.</figcaption>
+          </figure>
+
+          <p data-i18n="pr.solution.p2">La fusión decide qué documento manda en cada campo. La identidad la votan CURP, CSF e INE, en ese orden de prioridad. El RFC sale solo de la CSF y se valida contra la CURP. El domicilio sale del comprobante; la CSF y la INE solo lo confirman, y si no coinciden el campo se marca. Un empate sin mayoría también se marca para revisión.</p>
+          <p data-i18n="pr.solution.p3">Cada uno de los 14 campos sale con esta forma. needs_review es verdadero si y solo si el campo tiene advertencias, y cada advertencia explica por qué hay que revisarlo:</p>
+<pre><code>{
+  "value": "XAXX010101000",
+  "confidence": 0.62,
+  "source_doc": "csf",
+  "warnings": [
+    {
+      "code": "CONFIANZA_BAJA",
+      "message": "La confianza (0.62) está por debajo del umbral de revisión (0.90).",
+      "fields": [],
+      "docs": []
+    }
+  ],
+  "needs_review": true
+}</code></pre>
+        </section>
+
+        <!-- 4. Datos -->
+        <section class="case-section prose" id="datos" aria-labelledby="h-datos">
+          <h2 id="h-datos" data-i18n="cs.h.data">Datos</h2>
+          <p class="note" data-i18n="cs.syntheticNote">Este proyecto usa solo datos sintéticos. No se publican documentos reales ni datos personales.</p>
+          <p data-i18n="pr.data.p1">Para no usar documentos reales, escribí un generador: personas ficticias, cada una con sus 4 documentos coherentes entre sí y su ground truth. Las plantillas están inspiradas en los documentos reales, pero no son réplicas: llevan marca de agua MUESTRA / SPECIMEN, no tienen logotipos ni elementos de seguridad y las empresas son ficticias.</p>
+          <ul>
+            <li><strong data-i18n="pr.data.li1a">Tres modalidades por documento:</strong> <span data-i18n="pr.data.li1b">PDF digital, escaneo y foto de celular (perspectiva, rotación, sombras, desenfoque y compresión JPEG).</span></li>
+            <li><strong data-i18n="pr.data.li2a">Casos límite:</strong> <span data-i18n="pr.data.li2b">nombres compuestos, partículas (DE LA, DEL), Ñ y Ü, un solo apellido, sexo X y personas nacidas en el extranjero.</span></li>
+            <li><strong data-i18n="pr.data.li3a">Inconsistencias inyectadas:</strong> <span data-i18n="pr.data.li3b">el 10% de las personas lleva una (INE con otro domicilio, comprobante antiguo, errata en un apellido), etiquetada con la advertencia que debe producir.</span></li>
+            <li><strong data-i18n="pr.data.li4a">Generalización:</strong> <span data-i18n="pr.data.li4b">los splits son por persona, y un diseño de comprobante (un recibo de teléfono) solo aparece en test.</span></li>
+            <li><strong data-i18n="pr.data.li5a">Candados de privacidad:</strong> <span data-i18n="pr.data.li5b">un hook de pre-commit y la CI bloquean cualquier PDF o imagen fuera de las carpetas de datos sintéticos, aunque se le cambie la extensión.</span></li>
+          </ul>
+          <figure>
+            <a href="/assets/img/proyectos/extraccion-documentos/muestras-sinteticas.jpg">
+              <img src="/assets/img/proyectos/extraccion-documentos/muestras-sinteticas.jpg" alt="Cuatro documentos sintéticos con marca de agua MUESTRA / SPECIMEN: una constancia de CURP fotografiada, un recibo de agua fotografiado, un recibo de teléfono y una constancia de situación fiscal escaneada" data-i18n-attr="alt:pr.data.figAlt" width="1600" height="521" loading="lazy" />
+            </a>
+            <figcaption data-i18n="pr.data.caption">Figura 2. Documentos sintéticos: CURP en foto, recibo de agua en foto, recibo de teléfono (diseño que solo aparece en test) y CSF escaneada.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 5. Experimentos -->
+        <section class="case-section prose" id="experimentos" aria-labelledby="h-experimentos">
+          <h2 id="h-experimentos" data-i18n="cs.h.experiments">Experimentos</h2>
+          <p data-i18n="pr.exp.p1">Los PDFs digitales siempre se leen por su capa de texto. Para los escaneos y fotos comparé cuatro extractores bajo la misma interfaz, con los mismos validadores y la misma fusión:</p>
+          <ul>
+            <li><strong data-i18n="pr.exp.li1a">A, OCR + reglas:</strong> <span data-i18n="pr.exp.li1b">Tesseract con preprocesamiento en OpenCV (contorno de la hoja, perspectiva, inclinación e iluminación) y los mismos parsers de la capa de texto. La línea base: local y sin costo.</span></li>
+            <li><strong data-i18n="pr.exp.li2a">B, OCR + LLM:</strong> <span data-i18n="pr.exp.li2b">el texto del OCR va a un LLM en Amazon Bedrock (Nova Micro, Lite y Pro), con una respuesta de esquema fijo validada con pydantic.</span></li>
+            <li><strong data-i18n="pr.exp.li3a">C1, modelo de visión:</strong> <span data-i18n="pr.exp.li3b">un modelo multimodal en Bedrock lee la imagen directamente (Nova Lite, Nova Pro y Qwen3-VL 235B).</span></li>
+            <li><strong data-i18n="pr.exp.li4a">C2, Donut:</strong> <span data-i18n="pr.exp.li4b">un modelo de documentos sin OCR, con fine-tuning sobre los documentos sintéticos de train en una GPU T4 de Kaggle (36 épocas, 7.3 h).</span></li>
+          </ul>
+          <p data-i18n="pr.exp.p2">Los modelos de Bedrock, la época de Donut y el umbral de revisión (confianza menor a 0.9) se eligieron en val; test se usó solo al final. El costo se midió con los tokens que reporta Bedrock, no se estimó: comparar los 6 modelos en val y test costó 2.96 USD.</p>
+        </section>
+
+        <!-- 6. Resultados -->
+        <section class="case-section prose" id="resultados" aria-labelledby="h-resultados">
+          <h2 id="h-resultados" data-i18n="cs.h.results">Resultados</h2>
+          <p data-i18n="pr.results.p1">Todo se midió sobre el split test del dataset sintético: 75 personas y 300 documentos. La métrica que importa es la de errores marcados para revisión: un error marcado lo corrige la persona; uno sin marcar llega al registro.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption data-i18n="pr.results.caption">Tabla 1. Formulario final por persona (los 4 documentos fusionados), test, 75 personas.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="pr.results.colExtractor">Extractor de imagen</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colForms">Formularios 100% correctos</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colFields">Campos correctos</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colFlagged">Errores marcados</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colOverflag">Revisiones de más</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colCostPerson">Costo por persona</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="pr.results.rowA">A: OCR + reglas</th>
+                  <td class="num"><strong>93.3%</strong></td>
+                  <td class="num"><strong>99.3%</strong></td>
+                  <td class="num">71.4% (5/7)</td>
+                  <td class="num"><strong>6.2%</strong></td>
+                  <td class="num">$0</td>
+                </tr>
+                <tr>
+                  <th scope="row">B: OCR + Nova Pro</th>
+                  <td class="num">88.0%</td>
+                  <td class="num">97.8%</td>
+                  <td class="num">95.7% (22/23)</td>
+                  <td class="num">22.9%</td>
+                  <td class="num">$0.00323</td>
+                </tr>
+                <tr>
+                  <th scope="row">C1: Qwen3-VL</th>
+                  <td class="num">89.3%</td>
+                  <td class="num">99.0%</td>
+                  <td class="num"><strong>100% (11/11)</strong></td>
+                  <td class="num">15.4%</td>
+                  <td class="num">$0.00402</td>
+                </tr>
+                <tr>
+                  <th scope="row">C2: Donut</th>
+                  <td class="num">80.0%</td>
+                  <td class="num">95.9%</td>
+                  <td class="num">100% (43/43)</td>
+                  <td class="num">34.3%</td>
+                  <td class="num">$0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" data-i18n="pr.results.note1">Revisiones de más: campos correctos que quedaron marcados para revisión. Cuestan tiempo, no exactitud. Costos en USD.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption data-i18n="pr.results.caption2">Tabla 2. Extractores de imagen sobre los mismos 169 escaneos y fotos de test, documento por documento.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="pr.results.colExtractor2">Extractor</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colDocs">Documentos 100% correctos</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colFields">Campos correctos</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colLatency">Latencia p50</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colCostDoc">Costo por documento</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="pr.results.rowA">A: OCR + reglas</th><td class="num">53.8%</td><td class="num">72.1%</td><td class="num">2.7 s</td><td class="num">$0</td></tr>
+                <tr><th scope="row">B: OCR + Nova Micro</th><td class="num">27.8%</td><td class="num">70.7%</td><td class="num">3.4 s</td><td class="num">$0.00006</td></tr>
+                <tr><th scope="row">B: OCR + Nova Lite</th><td class="num">37.3%</td><td class="num">73.7%</td><td class="num">3.7 s</td><td class="num">$0.00011</td></tr>
+                <tr><th scope="row">B: OCR + Nova Pro</th><td class="num">50.3%</td><td class="num">77.7%</td><td class="num">4.0 s</td><td class="num">$0.00143</td></tr>
+                <tr><th scope="row">C1: Nova Lite</th><td class="num">12.4%</td><td class="num">58.3%</td><td class="num">1.5 s</td><td class="num">$0.00019</td></tr>
+                <tr><th scope="row">C1: Nova Pro</th><td class="num">13.6%</td><td class="num">59.3%</td><td class="num">2.0 s</td><td class="num">$0.00254</td></tr>
+                <tr><th scope="row">C1: Qwen3-VL 235B</th><td class="num"><strong>75.1%</strong></td><td class="num"><strong>95.9%</strong></td><td class="num">2.7 s</td><td class="num">$0.00179</td></tr>
+                <tr><th scope="row" data-i18n="pr.results.rowDonut">C2: Donut (GPU local)</th><td class="num">30.2%</td><td class="num">74.7%</td><td class="num"><strong>1.0 s</strong></td><td class="num">$0</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 data-i18n="pr.results.hFindings">Lo que dicen los números</h3>
+          <ul>
+            <li><strong data-i18n="pr.results.f1a">El modelo de visión es el mejor lector de imágenes.</strong> <span data-i18n="pr.results.f1b">C1 con Qwen3-VL completa 75.1% de los documentos, contra 53.8% de las reglas, y la diferencia crece en fotos y en el diseño de comprobante no visto (90% contra 30%). Cuesta unos 1.79 USD por cada 1,000 documentos.</span></li>
+            <li><strong data-i18n="pr.results.f2a">Más exactitud no es más seguridad.</strong> <span data-i18n="pr.results.f2b">A tiene más formularios exactos que C1 (93.3% contra 89.3%), pero deja 2 de 7 errores sin marcar: un RFC mal leído que aun así cumple el dígito verificador y una calle incompleta. C1 no deja errores ocultos.</span></li>
+            <li><strong data-i18n="pr.results.f3a">Un LLM no arregla un mal OCR.</strong> <span data-i18n="pr.results.f3b">B no supera a las reglas con el mismo OCR: si el OCR leyó mal, el LLM no lo corrige, y a veces agrega errores, como confundir los renglones del domicilio.</span></li>
+            <li><strong data-i18n="pr.results.f4a">Donut aprendió los diseños, no a leer.</strong> <span data-i18n="pr.results.f4b">Es el más rápido y no cuesta por documento, pero con el comprobante de diseño no visto inventa texto (0% de documentos completos): entrenado con 3 diseños, aprendió dónde están los campos en esos diseños.</span></li>
+            <li><strong data-i18n="pr.results.f5a">Inconsistencias detectadas:</strong> <span data-i18n="pr.results.f5b">de las 16 inyectadas a propósito en test, 14 con A, B y C2, y 15 con C1.</span></li>
+          </ul>
+
+          <h3 data-i18n="cs.h.hits">Ejemplos de aciertos</h3>
+          <figure>
+            <a href="/assets/img/proyectos/extraccion-documentos/demo-formulario.png">
+              <img src="/assets/img/proyectos/extraccion-documentos/demo-formulario.png" alt="Formulario prellenado de una persona ficticia: 6 de 14 campos listos y 8 resaltados para revisión, cada uno con el documento del que salió y su advertencia" data-i18n-attr="alt:pr.results.hitAlt" width="1751" height="926" loading="lazy" />
+            </a>
+            <figcaption data-i18n="pr.results.hitCaption">Figura 3. Una persona ficticia cuya INE trae otro domicilio. El formulario usa el del comprobante y resalta para revisión los campos del domicilio y un apellido, con su fuente y su advertencia.</figcaption>
+          </figure>
+
+          <h3 data-i18n="cs.h.misses">Ejemplos de errores</h3>
+          <ul>
+            <li><strong data-i18n="pr.results.m1a">Un error que pasa los validadores.</strong> <span data-i18n="pr.results.m1b">Con A, un RFC con la homoclave mal leída cumplió de todos modos el dígito verificador, así que nada lo marcó. Es el tipo de error que justifica recomendar C1 para producción.</span></li>
+            <li><strong data-i18n="pr.results.m2a">Renglones del domicilio desalineados.</strong> <span data-i18n="pr.results.m2b">Como modelo de visión, Nova desalinea los renglones del domicilio, deja fechas incompletas y lee mal la CURP: completa solo 12–14% de los documentos. Como LLM sobre el OCR, a veces también confunde los renglones del domicilio.</span></li>
+            <li><strong data-i18n="pr.results.m3a">Texto chico en fotos.</strong> <span data-i18n="pr.results.m3b">Donut confunde dígitos de la CURP en la INE (30.6% de CURPs exactas) y no completa ninguna foto de INE. Lo que probablemente lo limita (no se probó) es la resolución de entrada, de 1280×960.</span></li>
+          </ul>
+        </section>
+
+        <!-- 7. Despliegue -->
+        <section class="case-section prose" id="despliegue" aria-labelledby="h-despliegue">
+          <h2 id="h-despliegue" data-i18n="cs.h.deployment">Despliegue</h2>
+          <div class="compare">
+            <div>
+              <h3 data-i18n="pr.deploy.apiTitle">API e integración propuesta</h3>
+              <p data-i18n="pr.deploy.api1">Una API en FastAPI (POST /extract) empaquetada en Docker. Procesa en memoria, no guarda PDFs ni valores, y sus logs no llevan datos personales; las pruebas lo comprueban.</p>
+              <p data-i18n="pr.deploy.api2">Viene con una guía de integración con la FEA: el contrato, qué hacer con cada advertencia y cómo desplegar en AWS (ECS Fargate detrás de un ALB, o Lambda con imagen de contenedor). Recomienda C1 para producción: unos 4 USD por cada 1,000 altas.</p>
+            </div>
+            <div>
+              <h3 data-i18n="cs.h.public">Versión pública</h3>
+              <p data-i18n="pr.deploy.public1">Una demo en Gradio con 6 personas ficticias precargadas (todo digital, todo foto, todo escaneo, INE con otro domicilio, errata en un apellido y un comprobante de diseño no visto) que también acepta PDFs propios.</p>
+              <p data-i18n="pr.deploy.public2">Usa el extractor A en CPU, sin servicios de pago ni telemetría, y está empaquetada para un Space de Hugging Face.</p>
+            </div>
+          </div>
+          <figure>
+            <a href="/assets/img/proyectos/extraccion-documentos/demo-muestras.jpg">
+              <img src="/assets/img/proyectos/extraccion-documentos/demo-muestras.jpg" alt="La demo en Gradio: aviso de no subir documentos reales, selector de personas ficticias y la galería de sus cuatro documentos" data-i18n-attr="alt:pr.deploy.figAlt" width="1400" height="697" loading="lazy" />
+            </a>
+            <figcaption data-i18n="pr.deploy.caption">Figura 4. La demo: aviso, personas ficticias y la galería de sus documentos.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 8. Lecciones y siguientes pasos -->
+        <section class="case-section prose" id="lecciones" aria-labelledby="h-lecciones">
+          <h2 id="h-lecciones" data-i18n="cs.h.lessons">Lecciones y siguientes pasos</h2>
+          <h3 data-i18n="cs.h.lessonsSub">Lecciones</h3>
+          <ul>
+            <li><strong data-i18n="pr.lessons.li1a">Elegir la métrica por su costo real.</strong> <span data-i18n="pr.lessons.li1b">Por exactitud, las reglas parecen mejores que el modelo de visión; contando los errores que nadie ve, el modelo de visión es la opción segura.</span></li>
+            <li><strong data-i18n="pr.lessons.li2a">Un 100% puede no decir nada.</strong> <span data-i18n="pr.lessons.li2b">Los PDFs digitales salen perfectos porque se lee la capa de texto que escribió el mismo generador. Lo que sí miden es que las reglas no se rompan con nombres difíciles.</span></li>
+            <li><strong data-i18n="pr.lessons.li3a">Los datos sintéticos filtran pistas.</strong> <span data-i18n="pr.lessons.li3b">El clasificador aprovechaba el pie común de los comprobantes sintéticos, una pista que no existe en documentos reales. Se entrenó sin esas marcas, aunque el número bajó.</span></li>
+            <li><strong data-i18n="pr.lessons.li4a">Revisar los errores, no solo el promedio.</strong> <span data-i18n="pr.lessons.li4b">Al revisar los errores de test aparecieron dos fallas de diseño en la fusión: los empates en nombres no se marcaban y dos PDFs digitales se comparaban con tolerancia. Se corrigieron y el cambio quedó documentado.</span></li>
+          </ul>
+          <h3 data-i18n="cs.h.next">Siguientes pasos</h3>
+          <ul>
+            <li data-i18n="pr.next.li1">Medir con documentos reales, con un script que solo reporta métricas agregadas, y recalibrar el umbral de revisión. Hasta ahora solo se probaron una CURP y una CSF reales, y todos sus campos salieron encontrados y coherentes.</li>
+            <li data-i18n="pr.next.li2">Verificar la autenticidad de la CSF con su código QR del SAT. Hoy el sistema revisa que los datos sean coherentes, no que el documento sea auténtico.</li>
+            <li data-i18n="pr.next.li3">Más diseños de comprobante y casos que el generador no simula: reflejos en la mica de la INE, dedos que tapan texto y documentos doblados.</li>
+            <li data-i18n="pr.next.li4">Autenticación entre la FEA y la API, y medir la latencia en la nube (los tiempos actuales son de una PC de escritorio).</li>
+          </ul>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="page-footer site-footer">
+    <span>© <span id="year">2026</span> Leonel Navarro Valades</span>
+    <div class="footer-links">
+      <a href="mailto:leonelnavarro72@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>leonelnavarro72@gmail.com</a>
+      <a href="https://github.com/LeonelNV" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    </div>
+  </footer>
+
+</body>
+</html>

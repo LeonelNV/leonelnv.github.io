@@ -1,186 +1,6 @@
 /* ==========================================================================
-   Tokens
-   ========================================================================== */
-
-:root {
-  --bg: #f3f4f6;
-  --paper: #ffffff;
-  --text: #16191f;
-  --text-2: #3d4450;
-  --muted: #6b7380;
-  --border: #e3e6ea;
-  --accent: #2453a6;
-  --accent-soft: #eaf0fa;
-  --tag-bg: #f4f5f7;
-  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .06);
-
-  --radius: 14px;
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d1015;
-    --paper: #151a21;
-    --text: #e8ebef;
-    --text-2: #c3c9d2;
-    --muted: #8d96a3;
-    --border: #262d37;
-    --accent: #84a9ec;
-    --accent-soft: #1b2638;
-    --tag-bg: #1c222b;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0d1015;
-  --paper: #151a21;
-  --text: #e8ebef;
-  --text-2: #c3c9d2;
-  --muted: #8d96a3;
-  --border: #262d37;
-  --accent: #84a9ec;
-  --accent-soft: #1b2638;
-  --tag-bg: #1c222b;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
-  color-scheme: dark;
-}
-
-/* ==========================================================================
-   Base
-   ========================================================================== */
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  font-size: 15px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  padding: 72px 16px 32px;
-}
-
-h1, h2, h3, p, ul {
-  margin: 0;
-}
-
-ul {
-  padding: 0;
-  list-style: none;
-}
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.icon {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* ==========================================================================
-   Toolbar
-   ========================================================================== */
-
-.toolbar {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 10;
-  display: flex;
-  gap: 8px;
-}
-
-.tb-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--paper);
-  color: var(--text-2);
-  font: 600 13px/1 var(--font);
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, .05);
-  transition: border-color .15s, color .15s, background .15s;
-}
-
-.tb-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.tb-icon {
-  width: 36px;
-  padding: 0;
-  justify-content: center;
-}
-
-.tb-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.tb-primary:hover {
-  color: #fff;
-  filter: brightness(1.08);
-}
-
-:root[data-theme="dark"] .tb-primary,
-:root[data-theme="dark"] .tb-primary:hover {
-  color: #0d1015;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .tb-primary,
-  :root:not([data-theme="light"]) .tb-primary:hover {
-    color: #0d1015;
-  }
-}
-
-/* Icono de tema: luna en claro, sol en oscuro */
-.icon-sun { display: none; }
-:root[data-theme="dark"] .icon-sun { display: block; }
-:root[data-theme="dark"] .icon-moon { display: none; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .icon-sun { display: block; }
-  :root:not([data-theme="light"]) .icon-moon { display: none; }
-}
-
-/* ==========================================================================
-   Documento
+   CV: documento, layout e impresión.
+   Se carga después de styles.css.
    ========================================================================== */
 
 .cv {
@@ -278,25 +98,6 @@ a:hover {
   margin-top: 36px;
 }
 
-.section > h2 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.section > h2::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-
 .summary {
   color: var(--text-2);
 }
@@ -366,23 +167,6 @@ a:hover {
   background: var(--muted);
 }
 
-.ext {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text);
-}
-
-.ext .icon {
-  width: 14px;
-  height: 14px;
-  color: var(--accent);
-}
-
-.ext:hover {
-  color: var(--accent);
-}
-
 /* Lateral ------------------------------------------------------------------ */
 
 .skill-group + .skill-group {
@@ -396,23 +180,6 @@ a:hover {
   color: var(--text);
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tags li {
-  padding: 3px 10px;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.6;
-  color: var(--text-2);
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
 .plain {
   color: var(--text-2);
   font-size: 14px;
@@ -420,16 +187,6 @@ a:hover {
 
 .plain li + li {
   margin-top: 6px;
-}
-
-/* Pie ---------------------------------------------------------------------- */
-
-.page-footer {
-  max-width: 960px;
-  margin: 20px auto 0;
-  text-align: center;
-  font-size: 12.5px;
-  color: var(--muted);
 }
 
 /* ==========================================================================
@@ -448,26 +205,6 @@ a:hover {
 }
 
 @media (max-width: 600px) {
-  body {
-    padding-top: 64px;
-    font-size: 14.5px;
-  }
-
-  .toolbar {
-    top: 12px;
-    right: 12px;
-  }
-
-  .tb-primary span {
-    display: none;
-  }
-
-  .tb-primary {
-    width: 36px;
-    padding: 0;
-    justify-content: center;
-  }
-
   .cv-header {
     flex-direction: column;
     align-items: flex-start;
