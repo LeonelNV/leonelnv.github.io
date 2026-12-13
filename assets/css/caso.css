@@ -455,6 +455,12 @@ figure > a {
   display: block;
 }
 
+/* Figura angosta y centrada (capturas verticales, GIFs) */
+.figure-narrow img {
+  max-width: min(100%, 460px);
+  margin: 0 auto;
+}
+
 figure > a:hover img {
   border-color: var(--accent);
 }
