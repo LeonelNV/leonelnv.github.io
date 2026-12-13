@@ -9,7 +9,7 @@ window.I18N_EN = {
   "meta.description": "Portfolio of Leonel Navarro Valades, software engineer. Applied Machine Learning projects: data extraction from official documents and an LLM-powered voice English tutor.",
 
   "hero.role": "Software Engineer · Full-stack · AWS · Machine Learning",
-  "hero.lead": "I build end-to-end aplications and apply AI/ML solutions to concrete problems, measuring what works before aplying.",
+  "hero.lead": "I build end-to-end applications and apply AI/ML solutions to concrete problems, measuring what works before applying.",
   "hero.ctaProjects": "View projects",
   "hero.ctaCv": "Download résumé",
 
@@ -34,8 +34,8 @@ window.I18N_EN = {
 
   // Proyecto 2
   "p2.subtitle": "Voice English tutor with a 2D avatar",
-  "p2.problem": "Practice spoken English as if on a call with Aria, who answers by voice in near real time, changes her expression with each sentence, waits if you pause mid-sentence and lets you interrupt her. Next phase: the error analyzer and the learning profile.",
-  "p2.metric": "First audio 0.9 to 1.4 s after the turn (server p50, depending on the Whisper model) on a GTX 1660 Super; barge-in in 190 ms",
+  "p2.problem": "Practice spoken English as if on a call with Aria, who answers by voice in near real time and changes her expression with each sentence. In the background, an analyzer corrects your mistakes and keeps a skill profile that steers the next calls.",
+  "p2.metric": "1.5 s from end of turn to first sound (p50, GTX 1660 Super); 88% of the analyzer's corrections are real mistakes (hand-labeled set)",
   "p2.imageAlt": "Aria, the tutor's 2D avatar: an illustrated young woman with dark hair and a lilac sweater, smiling as she talks",
 
   "other.unity.title": "Unity Play portfolio",
