@@ -9,13 +9,14 @@
  *   - Para traducir atributos: data-i18n-attr="aria-label:clave; alt:otra.clave".
  *   - "meta.title" y "meta.description" traducen <title> y la meta description.
  *   - El idioma elegido se guarda en localStorage y se aplica en todas las páginas.
+ *   - ?lang=es|en en la URL fuerza el idioma sin guardarlo.
  *
  * Tema
  *   - El script inline del <head> aplica el tema guardado antes de pintar.
  *   - Aquí solo se conecta el botón #theme-toggle.
  *
- * Impresión
- *   - Solo si la página tiene #print-btn (el CV).
+ * CV en PDF
+ *   - Los botones de descarga enlazan a PDFs estáticos en /cv/ (ver scripts/generar-cv-pdf.mjs).
  */
 
 (function () {
@@ -68,7 +69,7 @@
     parseAttrSpec(el).forEach(([attr, key]) => { original[key] = el.getAttribute(attr) || ""; });
   });
 
-  function applyLang(lang) {
+  function applyLang(lang, persist) {
     const dict = lang === "en" ? EN : original;
 
     textNodes.forEach((el) => {
@@ -95,7 +96,7 @@
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) themeBtn.setAttribute("aria-label", lang === "en" ? "Toggle theme" : "Cambiar tema");
 
-    storage.set("lang", lang);
+    if (persist !== false) storage.set("lang", lang);
   }
 
   const langBtn = document.getElementById("lang-toggle");
@@ -105,7 +106,10 @@
     });
   }
 
-  if (storage.get("lang") === "en") applyLang("en");
+  // ?lang=es|en fuerza el idioma sin guardarlo (lo usa scripts/generar-cv-pdf.mjs).
+  const forcedLang = new URLSearchParams(location.search).get("lang");
+  if (forcedLang === "en" || forcedLang === "es") applyLang(forcedLang, false);
+  else if (storage.get("lang") === "en") applyLang("en");
 
   /* ---------- Tema ---------- */
 
@@ -123,11 +127,6 @@
       storage.set("theme", next);
     });
   }
-
-  /* ---------- Impresión / PDF (solo en el CV) ---------- */
-
-  const printBtn = document.getElementById("print-btn");
-  if (printBtn) printBtn.addEventListener("click", () => window.print());
 
   /* ---------- Año en el pie ---------- */
 

@@ -12,6 +12,7 @@ window.I18N_EN = {
   "hero.lead": "I build end-to-end applications and apply AI/ML solutions to concrete problems, measuring what works before applying.",
   "hero.ctaProjects": "View projects",
   "hero.ctaCv": "Download résumé",
+  "cv.pdfHref": "/cv/Leonel-Navarro-Valades-CV-EN.pdf",
 
   "h.projects": "Featured projects",
   "h.other": "Other projects",
