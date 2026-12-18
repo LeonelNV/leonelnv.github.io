@@ -9,6 +9,7 @@ window.I18N_EN = {
   "meta.description": "Résumé of Leonel Navarro Valades, Computer Systems Engineer. Frontend web development (Vue, Nuxt, React) and Unity development.",
 
   download: "Download PDF",
+  "cv.pdfHref": "/cv/Leonel-Navarro-Valades-CV-EN.pdf",
   role: "Computer Systems Engineer",
 
   "h.profile": "Professional summary",
