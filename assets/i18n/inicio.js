@@ -28,14 +28,14 @@ window.I18N_EN = {
 
   // Proyecto 1
   "p1.title": "Data extraction from official documents",
-  "p1.subtitle": "OCR + rules, LLM, vision model and Donut, compared",
-  "p1.problem": "Pre-fills the Advanced Electronic Signature registration from a CURP, INE, tax certificate and proof of address, and flags what needs review.",
+  "p1.subtitle": "OCR + rules · LLM · Vision model · Fine-tuning",
+  "p1.problem": "Pre-fills a 14-field registration form from a CURP (national ID number), INE (voter ID), tax certificate and proof of address, even from bad scans or crooked photos, and flags what needs review. Compares OCR with rules, commercial and open models on Amazon Bedrock (LLM and vision), and a fine-tuned Donut.",
   "p1.metric": "93.3% of forms exactly right at no per-document cost; 0 hidden errors with Qwen3-VL (synthetic test set)",
   "p1.imageAlt": "A synthetic CURP certificate and water bill, photographed, with a MUESTRA / SPECIMEN watermark",
 
   // Proyecto 2
-  "p2.subtitle": "Voice English tutor with a 2D avatar",
-  "p2.problem": "Practice spoken English as if on a call with Aria, who answers by voice in near real time and changes her expression with each sentence. In the background, an analyzer corrects your mistakes and keeps a skill profile that steers the next calls.",
+  "p2.subtitle": "Voice English tutor · Whisper · LLM · Text to speech",
+  "p2.problem": "Practice spoken English as if on a call with Aria, who answers by voice in real time and changes her expression with each sentence. In the background, an analyzer logs your mistakes and keeps a skill profile that steers the next calls. It also has roleplay scenes and lessons built from your own mistakes, and it works from your phone.",
   "p2.metric": "1.5 s from end of turn to first sound (p50, GTX 1660 Super); 88% of the analyzer's corrections are real mistakes (hand-labeled set)",
   "p2.imageAlt": "Aria, the tutor's 2D avatar: an illustrated young woman with dark hair and a lilac sweater, smiling as she talks",
 
