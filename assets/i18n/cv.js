@@ -6,7 +6,7 @@
 
 window.I18N_EN = {
   "meta.title": "Leonel Navarro Valades — Computer Systems Engineer",
-  "meta.description": "Résumé of Leonel Navarro Valades, Computer Systems Engineer. Frontend web development (Vue, Nuxt, React) and Unity development.",
+  "meta.description": "Résumé of Leonel Navarro Valades, Computer Systems Engineer. Frontend web development (Vue, Nuxt, React), AWS and applied AI projects.",
 
   download: "Download PDF",
   "cv.pdfHref": "/cv/Leonel-Navarro-Valades-CV-EN.pdf",
@@ -19,7 +19,7 @@ window.I18N_EN = {
   "h.skills": "Technical skills",
   "h.soft": "Strengths",
 
-  summary: "Computer Systems Engineer with experience in web development with Nuxt, Vue and Node.js, and in designing system architectures on AWS, including managing development and production environments. I also have specialized training in video game and virtual reality development with Unity. I focus on building clear, maintainable and well-structured interfaces, and I adapt easily to both team and individual work. I'm looking to contribute to a team building innovative digital products.",
+  summary: "Computer Systems Engineer with experience in web development with Nuxt, Vue and Node.js, and in designing system architectures on AWS, including managing development and production environments. I also build my own projects applying artificial intelligence and machine learning to concrete problems, with measured results. I focus on building clear, maintainable and well-structured interfaces, and I adapt easily to both team and individual work. I'm looking to contribute to a team building innovative digital products.",
 
   "exp2.title": "Frontend Developer",
   "exp2.dates": "Jan 2025 – Feb 2026",
@@ -40,6 +40,10 @@ window.I18N_EN = {
 
   "proj1.title": "Leonelnv.com",
   "proj1.desc": "My online portfolio: web applications with built-in AI. Each project covers the problem it solves, the technical decisions and the measured results.",
+  "proj2.title": "Data extraction from official documents",
+  "proj2.desc": "Pre-fills a form from Mexican IDs, a tax certificate and proof of address, and flags what needs review. Python, FastAPI, Docker, Amazon Bedrock and a fine-tuned Donut.",
+  "proj3.title": "EnglishTeacher",
+  "proj3.desc": "Voice English tutor with roleplay and lessons built from the user's own mistakes, on the computer and the phone. React, TypeScript, FastAPI, Whisper, LLMs and Docker.",
 
   "sk.backend": "Backend & data",
   "sk.cloud": "Cloud (AWS)",

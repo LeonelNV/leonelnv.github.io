@@ -5,12 +5,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EnglishTeacher: tutor de inglés por voz — Leonel Navarro Valades</title>
-  <meta name="description" content="Caso de estudio: un tutor de inglés por voz con avatar 2D. Conversación en tiempo casi real con Whisper, un LLM y Kokoro en una GPU de 6 GB, y un analizador de errores evaluado contra un set etiquetado a mano." />
+  <meta name="description" content="Caso de estudio: un tutor de inglés por voz con avatar 2D. Conversación en tiempo casi real en una GPU de 6 GB, roleplay y lecciones hechas con tus errores, también desde el celular, y cada parte evaluada con su propio set." />
   <meta name="author" content="Leonel Navarro Valades" />
   <link rel="canonical" href="https://leonelnv.com/proyectos/english-teacher/" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="EnglishTeacher: tutor de inglés por voz — Leonel Navarro Valades" />
-  <meta property="og:description" content="Hablas con Aria como en una llamada; un analizador corrige tus errores en segundo plano y guía las siguientes conversaciones." />
+  <meta property="og:description" content="Hablas con Aria como en una llamada: plática libre, roleplay o una lección hecha con tus propios errores." />
   <meta property="og:url" content="https://leonelnv.com/proyectos/english-teacher/" />
   <meta property="og:image" content="https://leonelnv.com/assets/img/proyectos/english-teacher/og.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -93,7 +93,7 @@
         <header class="case-header">
           <span class="badge badge--done" data-i18n="status.done">Terminado</span>
           <h1>EnglishTeacher</h1>
-          <p class="case-subtitle" data-i18n="pr.subtitle">Un tutor de inglés por voz: hablas con Aria como en una llamada y un analizador corrige tus errores en segundo plano.</p>
+          <p class="case-subtitle" data-i18n="pr.subtitle">Un tutor de inglés por voz, en la computadora o el celular: hablas con Aria como en una llamada, en plática libre, en una escena de roleplay o en una lección hecha con tus propios errores.</p>
         </header>
 
         <!-- 1. Resumen -->
@@ -104,15 +104,15 @@
             <dd data-i18n="pr.sum.problem">Practicar inglés hablado con alguien que converse de forma natural, sin corregir a media frase, y que aun así te diga qué dijiste mal y qué te cuesta más.</dd>
 
             <dt data-i18n="cs.sum.role">Rol</dt>
-            <dd data-i18n="pr.sum.role">Proyecto individual, de principio a fin: arquitectura, pipeline de voz, frontend, analizador y su evaluación. Hecho por fases, con un pull request revisado por fase.</dd>
+            <dd data-i18n="pr.sum.role">Proyecto individual, de principio a fin: arquitectura, pipeline de voz, frontend, analizador, roleplay, lecciones y su evaluación. Hecho por fases en dos versiones, con un pull request revisado por fase.</dd>
 
             <dt data-i18n="cs.sum.stack">Stack</dt>
             <dd>
               <ul class="tags">
                 <li>Python</li><li>FastAPI</li><li>WebSockets</li><li>SQLModel</li>
                 <li>React</li><li>TypeScript</li><li>Tailwind</li><li>Silero VAD</li>
-                <li>faster-whisper</li><li>Kokoro</li><li>Gemini</li><li>Ollama</li>
-                <li>Amazon Bedrock</li><li>Docker</li>
+                <li>faster-whisper</li><li>Kokoro</li><li>Google Cloud TTS</li><li>Gemini</li>
+                <li>Ollama</li><li>Amazon Bedrock</li><li>PWA</li><li>Tailscale</li><li>Docker</li>
               </ul>
             </dd>
 
@@ -131,7 +131,7 @@
         <!-- 2. Problema y contexto -->
         <section class="case-section prose" id="problema" aria-labelledby="h-problema">
           <h2 id="h-problema" data-i18n="cs.h.problem">Problema y contexto</h2>
-          <p data-i18n="pr.problem.p1">La idea: un hispanohablante de nivel intermedio practica inglés hablando, como en una llamada, con Aria, un personaje 2D. Aria conversa de forma natural y no corrige a media conversación. Eso le toca a un analizador que corre en paralelo, explica cada error en español y mantiene un perfil por habilidad que guía las siguientes llamadas.</p>
+          <p data-i18n="pr.problem.p1">La idea: un hispanohablante practica inglés hablando, como en una llamada, con Aria, un personaje 2D. En la plática, Aria conversa de forma natural y no corrige a media conversación. Eso le toca a un analizador que corre en paralelo, explica cada error en español y mantiene un perfil por habilidad. Ese perfil guía las siguientes llamadas y decide qué se practica en las lecciones.</p>
           <p data-i18n="pr.problem.p2">Lo difícil:</p>
           <ul>
             <li><strong data-i18n="pr.problem.li1a">Latencia.</strong> <span data-i18n="pr.problem.li1b">Una llamada se siente rota si la respuesta tarda. La meta era menos de 1.5 s (p50) del fin del turno al primer sonido, con transcripción, LLM y voz en una GTX 1660 Super de 6 GB.</span></li>
@@ -144,12 +144,19 @@
         <!-- 3. Solución y arquitectura -->
         <section class="case-section prose" id="solucion" aria-labelledby="h-solucion">
           <h2 id="h-solucion" data-i18n="cs.h.solution">Solución y arquitectura</h2>
-          <p data-i18n="pr.solution.p1">Un frontend en React y una API en FastAPI que hablan por WebSocket, empaquetados con Docker Compose. El navegador detecta la voz y envía el turno completo; el servidor lo transcribe, el tutor (un LLM en streaming) escribe oraciones con una etiqueta de emoción, y Kokoro sintetiza cada oración en cuanto se completa, mientras el LLM sigue escribiendo la siguiente.</p>
+          <p data-i18n="pr.solution.p1">Un frontend en React y una API en FastAPI que hablan por WebSocket, empaquetados con Docker Compose. El navegador detecta la voz y envía el turno completo; el servidor lo transcribe, el tutor (un LLM en streaming) escribe oraciones con una etiqueta de emoción, y cada oración se convierte en voz en cuanto se completa, mientras el LLM sigue escribiendo la siguiente. La voz es Kokoro, local y gratis, o una de Google Cloud más natural, con Kokoro como respaldo.</p>
 
-          <figure class="figure-narrow">
-            <img src="/assets/img/proyectos/english-teacher/call-demo.webp" alt="Una llamada con Aria: escucha, piensa y responde, y las correcciones aparecen bajo los mensajes del aprendiz" data-i18n-attr="alt:pr.solution.demoAlt" width="720" height="738" loading="lazy" />
-            <figcaption data-i18n="pr.solution.demoCaption">Figura 1. Una llamada de demo a 2× (sin sonido). La voz del aprendiz es sintética y sus frases son inventadas.</figcaption>
-          </figure>
+          <div class="figure-grid">
+            <figure>
+              <img src="/assets/img/proyectos/english-teacher/phone-roleplay.webp" alt="Un roleplay en el celular: los objetivos se marcan mientras el aprendiz pide un café, y la escena termina completa" data-i18n-attr="alt:pr.solution.roleplayAlt" width="318" height="667" loading="lazy" />
+              <figcaption data-i18n="pr.solution.roleplayCaption">Figura 1. Roleplay: pedir en una cafetería, con sus objetivos.</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/img/proyectos/english-teacher/phone-lesson.webp" alt="Una lección en el celular: la tarjeta de la regla ilumina cada ejemplo mientras Aria lo explica, y luego el aprendiz corrige una oración" data-i18n-attr="alt:pr.solution.lessonAlt" width="318" height="667" loading="lazy" />
+              <figcaption data-i18n="pr.solution.lessonCaption">Figura 2. Lección: la explicación y un ejercicio hablado.</figcaption>
+            </figure>
+          </div>
+          <p class="table-note demo-note" data-i18n="pr.solution.demoNote">Llamadas de demo en un iPhone emulado, a 2× y sin sonido. La voz del aprendiz es sintética, y sus frases y errores son inventados.</p>
 
           <figure>
             <ol class="flow" aria-label="Diagrama del flujo de una llamada" data-i18n-attr="aria-label:pr.flow.aria">
@@ -159,13 +166,13 @@
               </li>
               <li class="flow-step">
                 <span class="flow-title" data-i18n="pr.flow.stt">Voz a texto</span>
-                <span class="flow-desc" data-i18n="pr.flow.sttDesc">faster-whisper small.en en la GPU</span>
+                <span class="flow-desc" data-i18n="pr.flow.sttDesc">faster-whisper small.en en la GPU; si duda de una palabra, large-v3-turbo repite el turno</span>
               </li>
               <li class="flow-branch">
                 <div class="flow-step">
                   <span class="flow-label" data-i18n="pr.flow.callLabel">La conversación</span>
                   <span class="flow-title" data-i18n="pr.flow.tutor">Tutor (LLM en streaming)</span>
-                  <span class="flow-desc" data-i18n="pr.flow.tutorDesc">Oraciones con emoción → Kokoro, una a la vez → audio y pose de Aria</span>
+                  <span class="flow-desc" data-i18n="pr.flow.tutorDesc">Oraciones con emoción → voz (Kokoro o Google Cloud), una a la vez → audio y pose de Aria</span>
                 </div>
                 <div class="flow-step">
                   <span class="flow-label" data-i18n="pr.flow.bgLabel">En segundo plano</span>
@@ -175,37 +182,40 @@
               </li>
               <li class="flow-step">
                 <span class="flow-title" data-i18n="pr.flow.db">SQLite</span>
-                <span class="flow-desc" data-i18n="pr.flow.dbDesc">Turnos, latencia por etapa, gasto, errores y puntaje por habilidad</span>
+                <span class="flow-desc" data-i18n="pr.flow.dbDesc">Turnos, latencia por etapa, gasto, errores, puntaje por habilidad, lecciones y repasos</span>
               </li>
               <li class="flow-step flow-step--end">
                 <span class="flow-title" data-i18n="pr.flow.ui">Navegador</span>
                 <span class="flow-desc" data-i18n="pr.flow.uiDesc">Correcciones bajo cada respuesta, resumen al colgar, perfil y métricas</span>
               </li>
             </ol>
-            <figcaption data-i18n="pr.flow.caption">Figura 2. Flujo de una llamada. El análisis nunca frena la conversación.</figcaption>
+            <figcaption data-i18n="pr.flow.caption">Figura 3. Flujo de una llamada. El análisis nunca frena la conversación.</figcaption>
           </figure>
 
           <ul>
             <li><strong data-i18n="pr.solution.li1a">Un avatar que reacciona.</strong> <span data-i18n="pr.solution.li1b">Una imagen por pose (15 en total). La pose sale del estado de la llamada: Aria escucha, asiente en tus pausas, piensa, y habla con la emoción de cada oración justo cuando empieza a sonar.</span></li>
-            <li><strong data-i18n="pr.solution.li2a">Interrupciones.</strong> <span data-i18n="pr.solution.li2b">Si hablas encima, el volumen de Aria baja al instante y el audio se detiene al confirmarse tu voz. El servidor cancela el LLM y la síntesis, y borra del historial lo que no llegaste a oír.</span></li>
+            <li><strong data-i18n="pr.solution.li2a">Interrupciones.</strong> <span data-i18n="pr.solution.li2b">Si hablas encima, el volumen de Aria baja al instante y el audio se detiene al confirmarse tu voz. El servidor cancela el LLM y la síntesis, y borra del historial lo que no llegaste a oír. Solo el saludo no se puede interrumpir: ahí el micrófono captaba la voz de Aria como si fuera la tuya.</span></li>
             <li><strong data-i18n="pr.solution.li3a">Pausas a media frase.</strong> <span data-i18n="pr.solution.li3b">Si la transcripción termina en una muletilla o en un conector ("and", "the", "my"), el servidor espera hasta 1.5 s antes de responder, y responde una sola vez a todas las partes.</span></li>
             <li><strong data-i18n="pr.solution.li4a">Un análisis que no estorba.</strong> <span data-i18n="pr.solution.li4b">Espera a que la conversación deje libre la GPU, vuelve a transcribir con un modelo más literal y pide al LLM los errores con una lista cerrada de habilidades. Las correcciones que no citan al aprendiz o que no cambian nada se descartan. Si el análisis falla, la llamada sigue.</span></li>
             <li><strong data-i18n="pr.solution.li5a">Un perfil que guía la conversación.</strong> <span data-i18n="pr.solution.li5b">Cada habilidad tiene un puntaje de 0 a 1 que sube con un acierto y baja con un error, según su severidad. Al empezar cada llamada, Aria recibe tus 3 habilidades más débiles y procura que la conversación las ejercite.</span></li>
+            <li><strong data-i18n="pr.solution.li7a">Roleplay con objetivos.</strong> <span data-i18n="pr.solution.li7b">Ocho escenas (restaurante, aeropuerto, farmacia, entrevista de trabajo de TI…) en cuatro niveles, de A2 a C1: más nivel trae más objetivos y una Aria que habla más complejo y cede menos. A media escena mete una complicación. Un LLM aparte marca los objetivos en paralelo con la respuesta, sin sumar latencia, y si te atoras aparece una frase útil con su traducción.</span></li>
+            <li><strong data-i18n="pr.solution.li8a">Lecciones con tus propios errores.</strong> <span data-i18n="pr.solution.li8b">Aria elige la habilidad que toca repasar o la más débil. Tras 3 minutos de plática la explica con errores que cometiste en otras llamadas y te pone 4 ejercicios hablados, calificados al momento y con segunda oportunidad. Lo aprobado regresa a los 1, 3, 7, 14 y 30 días; un error en cualquier llamada lo regresa a mañana.</span></li>
+            <li><strong data-i18n="pr.solution.li9a">Desde el celular.</strong> <span data-i18n="pr.solution.li9b">Es una PWA que se instala en la pantalla de inicio y llega a la PC por HTTPS en una red privada de Tailscale, sin publicar nada en internet. Si se bloquea la pantalla, la llamada se pausa y continúa donde iba; si se cae la red, se reconecta sola.</span></li>
             <li><strong data-i18n="pr.solution.li6a">Proveedores intercambiables y tope de gasto.</strong> <span data-i18n="pr.solution.li6b">Gemini, Ollama, Amazon Bedrock o Claude detrás de una sola interfaz, configurados por separado para el tutor y el analizador. Cada llamada al LLM se registra con sus tokens y su costo, y las de pago se detienen antes del tope.</span></li>
           </ul>
 
           <div class="figure-grid">
             <figure>
               <a href="/assets/img/proyectos/english-teacher/profile.png">
-                <img src="/assets/img/proyectos/english-teacher/profile.png" alt="Perfil de aprendizaje: puntaje por habilidad, su tendencia y las habilidades que Aria está practicando" data-i18n-attr="alt:pr.solution.profileAlt" width="750" height="1040" loading="lazy" />
+                <img src="/assets/img/proyectos/english-teacher/profile.png" alt="Perfil de aprendizaje: puntaje por habilidad con su tendencia y la fecha del siguiente repaso" data-i18n-attr="alt:pr.solution.profileAlt" width="750" height="825" loading="lazy" />
               </a>
-              <figcaption data-i18n="pr.solution.profileCaption">Figura 3. El perfil: puntaje por habilidad y lo que Aria está practicando.</figcaption>
+              <figcaption data-i18n="pr.solution.profileCaption">Figura 4. El perfil: puntaje por habilidad y siguiente repaso.</figcaption>
             </figure>
             <figure>
               <a href="/assets/img/proyectos/english-teacher/metrics.png">
-                <img src="/assets/img/proyectos/english-teacher/metrics.png" alt="Página de métricas: latencia p50 y p95 por etapa, latencia por llamada y costo de las llamadas al LLM" data-i18n-attr="alt:pr.solution.metricsAlt" width="750" height="1287" loading="lazy" />
+                <img src="/assets/img/proyectos/english-teacher/metrics.png" alt="Página de métricas: filtro por modo, avance en las lecciones, latencia p50 y p95 por etapa y latencia según desde dónde se llama" data-i18n-attr="alt:pr.solution.metricsAlt" width="750" height="825" loading="lazy" />
               </a>
-              <figcaption data-i18n="pr.solution.metricsCaption">Figura 4. Las métricas: latencia por etapa, por llamada y gasto en LLM.</figcaption>
+              <figcaption data-i18n="pr.solution.metricsCaption">Figura 5. Las métricas: avance en lecciones y latencia por etapa y por origen.</figcaption>
             </figure>
           </div>
         </section>
@@ -221,7 +231,12 @@
             <li data-i18n="pr.data.li3">Criterio: las disfluencias y el inglés informal correcto no son errores; los calcos del español que un profesor nativo corregiría, sí. Una etiqueta puede aceptar varias habilidades.</li>
             <li data-i18n="pr.data.li4">Mientras ajustaba el prompt, una cuarta parte fija de los casos quedó fuera, y los ejemplos del prompt son distintos a los del set.</li>
           </ul>
-          <p data-i18n="pr.data.p2">Para elegir el modelo de transcripción usé otra llamada real: 18 turnos y 290 palabras, con la transcripción revisada por el aprendiz.</p>
+          <p data-i18n="pr.data.p2">Para elegir el modelo de transcripción usé otra llamada real: 18 turnos y 290 palabras, con la transcripción revisada por el aprendiz. Después comparé dos opciones con los 180 turnos de 10 llamadas reales.</p>
+          <p data-i18n="pr.data.p3">El roleplay y las lecciones tienen sus propios sets, inventados:</p>
+          <ul>
+            <li data-i18n="pr.data.li5">24 guiones de roleplay. Cada línea del aprendiz dice qué objetivos cumple, y algunas son trampas que no cumplen ninguno (plática de cortesía, "lo hago después", una pregunta en español).</li>
+            <li data-i18n="pr.data.li6">35 respuestas a ejercicios, escritas como las transcribiría el STT: otras formas correctas, respuestas a medias, muletillas y español. Otras 18, que no se usaron para ajustar nada, sirvieron para comprobar el resultado.</li>
+          </ul>
         </section>
 
         <!-- 5. Experimentos -->
@@ -231,16 +246,18 @@
           <ul>
             <li><strong data-i18n="pr.exp.li1a">El tutor.</strong> <span data-i18n="pr.exp.li1b">Seis LLMs en la nube y locales con el tutor real en una conversación de 6 turnos. Gemini 3.5 Flash-Lite quedó por defecto (primera oración en 773 ms, 25 de 25 etiquetas de emoción válidas) y llama3.2 3B como opción local (452 ms, 2.6 GB de VRAM). En Bedrock, Nova Micro es más rápido y barato, pero casi todo lo etiqueta como neutral.</span></li>
             <li><strong data-i18n="pr.exp.li2a">La transcripción.</strong> <span data-i18n="pr.exp.li2b">small.en, distil-small.en y large-v3-turbo, con y sin contexto. Para conversar se quedó small.en sin contexto: el contexto no corrigió nada y cambió el sentido de una frase ("I can put" → "I can't put"). Pero small.en normaliza la gramática del aprendiz ("Today are playing" → "Today I'm playing"), así que el análisis usa large-v3-turbo con un prompt que conserva los errores.</span></li>
+            <li><strong data-i18n="pr.exp.li6a">La segunda opinión.</strong> <span data-i18n="pr.exp.li6b">En llamadas reales, small.en fallaba en nombres propios y palabras en español ("indie rock" → "in Iraq"). Usar siempre large-v3-turbo los corregía, pero la respuesta tardaba 2.41 s (p50) en el celular. Ahora solo se repite el turno cuando una palabra sale con confianza menor a 0.4 (27% de los turnos en la medición): la llamada de prueba quedó en 1.77 s.</span></li>
             <li><strong data-i18n="pr.exp.li3a">La GPU compartida.</strong> <span data-i18n="pr.exp.li3b">Con el análisis corriendo al mismo tiempo, el STT de la conversación pasaba de ~600 ms a ~2 s. Ahora el análisis espera a que la conversación esté inactiva; con el ritmo de una llamada real nunca se traslapan.</span></li>
             <li><strong data-i18n="pr.exp.li4a">El fin del turno.</strong> <span data-i18n="pr.exp.li4b">Con 600 ms de silencio, las pausas del aprendiz partían cada respuesta en 2 a 4 fragmentos, y Aria llegó a hablar a media frase. El silencio subió a 900 ms y se agregó la espera para turnos incompletos.</span></li>
             <li><strong data-i18n="pr.exp.li5a">El analizador.</strong> <span data-i18n="pr.exp.li5b">Ajuste del prompt sobre el set etiquetado y comparación de seis configuraciones de cinco modelos, con el mismo prompt y dos corridas cada una.</span></li>
+            <li><strong data-i18n="pr.exp.li7a">La voz.</strong> <span data-i18n="pr.exp.li7b">Ocho voces escuchadas sin ver los nombres. Ganó Leda, una Chirp 3 HD de Google Cloud: suma ~0.4 s a cada respuesta y es gratis hasta un millón de caracteres al mes. Gemini TTS se descartó por su límite de 10 peticiones por minuto. Kokoro sigue como opción por defecto del repo y entra solo si Google falla, tarda más de 3 s o se acerca al límite gratis.</span></li>
           </ul>
         </section>
 
         <!-- 6. Resultados -->
         <section class="case-section prose" id="resultados" aria-labelledby="h-resultados">
           <h2 id="h-resultados" data-i18n="cs.h.results">Resultados</h2>
-          <p data-i18n="pr.results.p1">Medido en la GTX 1660 Super con Gemini 3.5 Flash-Lite, sobre 37 respuestas de Aria (3 llamadas en el navegador y 2 corridas del benchmark de voz).</p>
+          <p data-i18n="pr.results.p1">Todo se midió en la GTX 1660 Super con Gemini 3.5 Flash-Lite y la voz de Kokoro. La Tabla 1 cubre 37 respuestas de Aria en la v1 (3 llamadas en el navegador y 2 corridas del benchmark de voz); la Tabla 2, llamadas de la v2.</p>
 
           <div class="table-wrap">
             <table>
@@ -266,7 +283,29 @@
 
           <div class="table-wrap">
             <table>
-              <caption data-i18n="pr.results.caption2">Tabla 2. Analizadores sobre el set etiquetado (47 respuestas, 2 corridas). Correcciones inventadas: en las 34 respuestas sin errores (17 × 2). Costo de analizar una llamada de ~10 minutos, en USD.</caption>
+              <caption data-i18n="pr.results.captionOrigin">Tabla 2. Del fin del turno al primer sonido en el navegador, según desde dónde se llama.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="pr.results.colFrom">Desde</th>
+                  <th scope="col" data-i18n="pr.results.colKind">Tipo de llamada</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colAnswers">Respuestas</th>
+                  <th scope="col" class="num">p50</th>
+                  <th scope="col" class="num">p95</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="pr.results.fromPc1">La misma PC (demo)</th><td data-i18n="pr.results.kind1">Roleplay</td><td class="num">10</td><td class="num">1646 ms</td><td class="num">1741 ms</td></tr>
+                <tr><th scope="row" data-i18n="pr.results.fromTs1">Tailscale (llamadas reales)</th><td data-i18n="pr.results.kind2">Plática y roleplay</td><td class="num">42</td><td class="num"><strong>1788 ms</strong></td><td class="num">2809 ms</td></tr>
+                <tr><th scope="row" data-i18n="pr.results.fromPc2">La misma PC (demo)</th><td data-i18n="pr.results.kind3">Lección</td><td class="num">6</td><td class="num">2594 ms</td><td class="num">2706 ms</td></tr>
+                <tr><th scope="row" data-i18n="pr.results.fromTs2">Tailscale (llamadas reales)</th><td data-i18n="pr.results.kind4">Lección</td><td class="num">60</td><td class="num">2326 ms</td><td class="num">3150 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" data-i18n="pr.results.note2">Las lecciones tardan más porque cada respuesta pasa por el modelo de transcripción más grande y literal antes de calificarse.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption data-i18n="pr.results.caption2">Tabla 3. Analizadores sobre el set etiquetado (47 respuestas, 2 corridas). Correcciones inventadas: en las 34 respuestas sin errores (17 × 2). Costo de analizar una llamada de ~10 minutos, en USD.</caption>
               <thead>
                 <tr>
                   <th scope="col" data-i18n="pr.results.colAnalyzer">Analizador</th>
@@ -288,28 +327,53 @@
             </table>
           </div>
 
+          <div class="table-wrap">
+            <table>
+              <caption data-i18n="pr.results.caption4">Tabla 4. Roleplay: las 8 escenas en cada nivel, con un aprendiz que sigue un guion (32 corridas). Un LLM juez revisa que Aria no se salga del personaje ni del nivel.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="pr.results.colLevel">Nivel</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colGoals">Objetivos</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colRuns">Sin fallas</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colChar">En personaje</th>
+                  <th scope="col" class="num" data-i18n="pr.results.colWords">Palabras</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">A2</th><td class="num">3</td><td class="num">8/8</td><td class="num">8/8</td><td class="num">6.3</td></tr>
+                <tr><th scope="row">B1</th><td class="num">4</td><td class="num">8/8</td><td class="num">8/8</td><td class="num">9.6</td></tr>
+                <tr><th scope="row">B2</th><td class="num">5</td><td class="num">8/8</td><td class="num">8/8</td><td class="num">11.1</td></tr>
+                <tr><th scope="row">C1</th><td class="num">6</td><td class="num">8/8</td><td class="num">8/8</td><td class="num">12.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" data-i18n="pr.results.note4">Sin fallas: cada objetivo se marcó justo en la línea que lo cumple. No hubo falsos positivos en ningún nivel. Palabras: promedio de Aria por oración.</p>
+
           <h3 data-i18n="pr.results.hFindings">Lo que dicen los números</h3>
           <ul>
             <li><strong data-i18n="pr.results.f1a">El servidor cumple la meta; la experiencia completa, no.</strong> <span data-i18n="pr.results.f1b">Aria responde 1.5 s (p50) después de que se cierra tu turno, pero a eso se suman los 900 ms de silencio que confirman que terminaste. Bajar ese silencio cortaba a quien hace pausas.</span></li>
             <li><strong data-i18n="pr.results.f2a">Ajustar el prompt sí funcionó.</strong> <span data-i18n="pr.results.f2b">El recall del analizador subió de 68% a 77% (en vocabulario, de 40% a 60%) con casi la misma precisión.</span></li>
             <li><strong data-i18n="pr.results.f3a">Lo barato sale caro.</strong> <span data-i18n="pr.results.f3b">Los modelos Nova son 4 a 7 veces más baratos y Nova Lite encuentra más errores, pero inventan más de una corrección por cada respuesta sin errores y casi nunca eligen bien la habilidad. Gemini cuesta ~1 centavo de dólar por llamada.</span></li>
             <li><strong data-i18n="pr.results.f4a">Local, pero limitado.</strong> <span data-i18n="pr.results.f4b">qwen3:4b es gratis y casi no inventa, pero encuentra un tercio de los errores: sirve para usar sin internet, no como opción por defecto.</span></li>
-            <li><strong data-i18n="pr.results.f5a">Interrupciones y costo.</strong> <span data-i18n="pr.results.f5b">El audio de Aria se detiene 190 ms después de que empiezas a hablar. Una llamada de demo de un minuto cuesta ~$0.004 con Gemini, y todo el gasto en Bedrock del proyecto fue de ~$0.06.</span></li>
+            <li><strong data-i18n="pr.results.f5a">Interrupciones y costo.</strong> <span data-i18n="pr.results.f5b">El audio de Aria se detiene 190 ms después de que empiezas a hablar. Con Gemini, una llamada de demo de un minuto cuesta ~$0.004 y una lección completa ~$0.005.</span></li>
+            <li><strong data-i18n="pr.results.f6a">El celular casi no agrega espera.</strong> <span data-i18n="pr.results.f6b">Por Tailscale, la red suma ~42 ms de ida y vuelta; la mayor parte del tiempo se va en la transcripción y el LLM.</span></li>
+            <li><strong data-i18n="pr.results.f7a">El evaluador de ejercicios casi no falla con texto.</strong> <span data-i18n="pr.results.f7b">Ajustar su prompt subió las calificaciones exactas de 84.8% a 98.1%, y en 18 casos nuevos dio también 98.1%, sin aprobar ninguna respuesta incorrecta.</span></li>
+            <li><strong data-i18n="pr.results.f8a">Todavía no se sabe si las lecciones funcionan.</strong> <span data-i18n="pr.results.f8b">En la única habilidad con dos lecciones, un aprendiz pasó de 2 a 4 aciertos de 4 al primer intento. Es muy poco para concluir algo; la prueba real es si bajan los errores en las llamadas normales, y aún no hay suficientes palabras para medirlo.</span></li>
           </ul>
 
           <h3 data-i18n="cs.h.hits">Ejemplos de aciertos</h3>
           <div class="figure-grid">
             <figure>
               <a href="/assets/img/proyectos/english-teacher/phone-call.png">
-                <img src="/assets/img/proyectos/english-teacher/phone-call.png" alt="La llamada en un celular: el aprendiz dice 'He always say thank you' y debajo aparece la corrección 'He always says' con su explicación en español" data-i18n-attr="alt:pr.results.phoneAlt" width="585" height="1266" loading="lazy" />
+                <img src="/assets/img/proyectos/english-teacher/phone-call.png" alt="La llamada en un celular: el aprendiz dice 'last weekend I go to the mountains' y debajo aparece la corrección 'last weekend I went' con su explicación en español" data-i18n-attr="alt:pr.results.phoneAlt" width="585" height="1266" loading="lazy" />
               </a>
-              <figcaption data-i18n="pr.results.phoneCaption">Figura 5. Una corrección bajo el mensaje del aprendiz: lo dicho tachado, la corrección y la explicación en español.</figcaption>
+              <figcaption data-i18n="pr.results.phoneCaption">Figura 6. Una corrección bajo el mensaje del aprendiz: lo dicho tachado, la corrección y la explicación en español.</figcaption>
             </figure>
             <figure>
               <a href="/assets/img/proyectos/english-teacher/summary.png">
-                <img src="/assets/img/proyectos/english-teacher/summary.png" alt="Resumen de la llamada: respuestas, palabras por minuto, correcciones por área y tres áreas de enfoque con un ejemplo cada una" data-i18n-attr="alt:pr.results.summaryAlt" width="600" height="700" loading="lazy" />
+                <img src="/assets/img/proyectos/english-teacher/summary.png" alt="Resumen de una lección: 3 de 4 ejercicios bien al primer intento, el nuevo puntaje de la habilidad y el siguiente repaso" data-i18n-attr="alt:pr.results.summaryAlt" width="585" height="1266" loading="lazy" />
               </a>
-              <figcaption data-i18n="pr.results.summaryCaption">Figura 6. El resumen al colgar: estadísticas de fluidez y tres áreas de enfoque con un ejemplo.</figcaption>
+              <figcaption data-i18n="pr.results.summaryCaption">Figura 7. El resumen de una lección: aciertos al primer intento, puntaje y siguiente repaso.</figcaption>
             </figure>
           </div>
 
@@ -318,6 +382,7 @@
             <li><strong data-i18n="pr.results.m1a">Errores que se escapan.</strong> <span data-i18n="pr.results.m1b">"Today are playing the Miami Heat" (falta el sujeto), "matches" en vez de "games" y "small/large books" en vez de "short/long" siguen sin detectarse, ni con más razonamiento.</span></li>
             <li><strong data-i18n="pr.results.m2a">No es determinista.</strong> <span data-i18n="pr.results.m2b">La misma frase a veces genera una corrección extra, y entre corridas iguales las métricas varían 2 a 4 puntos: el set todavía es chico.</span></li>
             <li><strong data-i18n="pr.results.m3a">Respuestas vacías.</strong> <span data-i18n="pr.results.m3b">Con ciertas frases, Gemini responde vacío todas las veces, sin dar razón. Repetir la petición no sirve; agregar una nota pidiéndole que responda lo destrabó en 8 de 8 pruebas, y si aun así falla, Aria te pide que lo repitas.</span></li>
+            <li><strong data-i18n="pr.results.m4a">La transcripción todavía esconde errores.</strong> <span data-i18n="pr.results.m4b">En una lección de demo, la voz sintética dijo "It depends of the traffic", hasta el modelo literal escribió "depends on" y el ejercicio se dio por bueno. El 98.1% del evaluador es sobre texto, no sobre voz.</span></li>
           </ul>
         </section>
 
@@ -327,12 +392,12 @@
           <div class="compare">
             <div>
               <h3 data-i18n="pr.deploy.runTitle">Cómo corre</h3>
-              <p data-i18n="pr.deploy.run1">En local, con Docker Compose: nginx sirve el frontend y redirige la API y el WebSocket, así que el navegador habla con un solo origen. Con una GPU NVIDIA necesita ~2.5 GB de VRAM libres; sin GPU corre en CPU con modelos más ligeros, y Aria responde en ~4 s.</p>
-              <p data-i18n="pr.deploy.run2">No hay demo pública, porque necesita una GPU y una API key; la Figura 1 es una grabación de la app funcionando.</p>
+              <p data-i18n="pr.deploy.run1">En mi PC, con Docker Compose: nginx sirve el frontend y redirige la API y el WebSocket, así que el navegador habla con un solo origen. El celular entra por HTTPS a través de Tailscale. Con una GPU NVIDIA necesita ~2.5 GB de VRAM libres; sin GPU corre en CPU con modelos más ligeros, y Aria responde en ~4 s.</p>
+              <p data-i18n="pr.deploy.run2">No hay demo pública, porque necesita una GPU y una API key, y la app no tiene login; las Figuras 1 y 2 son grabaciones de la app funcionando.</p>
             </div>
             <div>
               <h3 data-i18n="pr.deploy.cloneTitle">Prueba con un clon limpio</h3>
-              <p data-i18n="pr.deploy.clone1">Para cerrar, cloné el repo en una carpeta nueva y seguí solo el README, con la API key de Gemini como único cambio. Funcionaron las cinco rutas: Docker con GPU (1.6 s del fin del turno al primer sonido), local con GPU (1.56 s) y tres variantes en CPU.</p>
+              <p data-i18n="pr.deploy.clone1">Para cerrar la v1, cloné el repo en una carpeta nueva y seguí solo el README, con la API key de Gemini como único cambio. Funcionaron las cinco rutas: Docker con GPU (1.6 s del fin del turno al primer sonido), local con GPU (1.56 s) y tres variantes en CPU. En la v2 repetí la prueba con Docker y GPU, y arrancó a la primera.</p>
               <p data-i18n="pr.deploy.clone2">La CI corre linters, tipos, tests y el build en cada pull request. Los tests usan proveedores falsos: no hacen llamadas reales ni gastan.</p>
             </div>
           </div>
@@ -347,13 +412,15 @@
             <li><strong data-i18n="pr.lessons.li2a">Una métrica de servidor no es la experiencia.</strong> <span data-i18n="pr.lessons.li2b">El servidor cumple 1.5 s, pero quien habla espera ~2.3 s. Medir también en el navegador dejó claro dónde se va el tiempo.</span></li>
             <li><strong data-i18n="pr.lessons.li3a">En un tutor, inventar es peor que omitir.</strong> <span data-i18n="pr.lessons.li3b">Una corrección falsa enseña algo incorrecto. Por eso se eligió el analizador más preciso, no el más barato ni el que encuentra más errores.</span></li>
             <li><strong data-i18n="pr.lessons.li4a">Revisar los filtros con datos.</strong> <span data-i18n="pr.lessons.li4b">Las palabras que Whisper oía con poca confianza resultaron ser justo los errores del aprendiz. El filtro que las descartaba (umbral 0.5) tiraba correcciones buenas; quedó en 0.2.</span></li>
+            <li><strong data-i18n="pr.lessons.li5a">Probar el prompt con casos que no ha visto.</strong> <span data-i18n="pr.lessons.li5b">El primer ajuste del evaluador llegó a 91.4% en el set con el que se ajustó y a 86.7% en casos nuevos. Sin ese segundo grupo, el número habría parecido mejor de lo que era.</span></li>
           </ul>
           <h3 data-i18n="cs.h.next">Siguientes pasos</h3>
           <ul>
             <li data-i18n="pr.next.li1">Evaluar la pronunciación con un modelo propio (wav2vec2 + GOP).</li>
             <li data-i18n="pr.next.li2">Lip-sync con visemas, y que Aria reaccione a lo que dices mientras hablas.</li>
             <li data-i18n="pr.next.li3">Un set de evaluación más grande, para que las comparaciones no dependan de 2 a 4 puntos de ruido.</li>
-            <li data-i18n="pr.next.li4">Versión para celular como PWA, y varios usuarios con autenticación.</li>
+            <li data-i18n="pr.next.li4">Medir si las lecciones bajan los errores en las llamadas normales, cuando haya suficientes palabras de antes y después.</li>
+            <li data-i18n="pr.next.li5">Varios usuarios con autenticación; hoy el acceso depende de la red privada.</li>
           </ul>
         </section>
 
