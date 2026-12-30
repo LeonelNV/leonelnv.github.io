@@ -11,7 +11,7 @@ window.I18N_EN = Object.assign(window.I18N_EN || {}, {
   "pr.subtitle": "Pre-filling a registration form from a CURP, INE, tax certificate and proof of address, without hiding errors.",
 
   "pr.sum.problem": "Registering a person for Advanced Electronic Signature (FEA) means typing in 14 fields by hand that are already in the 4 documents they upload. The system extracts them, validates them and pre-fills the form; the person only reviews and confirms.",
-  "pr.sum.role": "Solo project, end to end: synthetic data generator, extractors, evaluation, fine-tuning, API and demo.",
+  "pr.sum.role": "Solo project, end to end: synthetic data generator, extractors, evaluation, fine-tuning, API, demo and production integration.",
 
   // Problema
   "pr.problem.p1": "To register a person for an advanced electronic signature, someone types a 14-field form by hand (CURP, RFC tax ID, name, date of birth, nationality and address) and uploads 4 documents: CURP (national ID number), INE (voter ID card), tax status certificate (CSF) and proof of address. The data is already in the documents. This project flips the order: the person uploads the documents first and the system extracts, validates and pre-fills the form.",
@@ -49,6 +49,7 @@ window.I18N_EN = Object.assign(window.I18N_EN || {}, {
   "pr.solution.p3": "Each of the 14 fields comes out in this shape. needs_review is true if and only if the field has warnings, and each warning explains why it needs review:",
 
   // Datos
+  "pr.data.note": "The figures and examples on this page come from synthetic data only, not from production use. No real documents or personal data are published.",
   "pr.data.p1": "To avoid using real documents, I wrote a generator: fictitious people, each with 4 mutually consistent documents and their ground truth. The templates are inspired by the real documents but are not replicas: they carry a MUESTRA / SPECIMEN watermark, have no logos or security features, and the companies are fictitious.",
   "pr.data.li1a": "Three modalities per document:",
   "pr.data.li1b": "digital PDF, scan and phone photo (perspective, rotation, shadows, blur and JPEG compression).",
@@ -108,16 +109,16 @@ window.I18N_EN = Object.assign(window.I18N_EN || {}, {
   "pr.results.hitAlt": "Pre-filled form for a fictitious person: 6 of 14 fields ready and 8 highlighted for review, each with its source document and warning",
   "pr.results.hitCaption": "Figure 3. A fictitious person whose INE shows a different address. The form uses the one from the proof of address and highlights the address fields and one surname for review, with their source and warning.",
   "pr.results.m1a": "An error that passes the validators.",
-  "pr.results.m1b": "With A, an RFC with a misread verification suffix still passed the check digit, so nothing flagged it. This kind of error is why C1 is the recommendation for production.",
+  "pr.results.m1b": "With A, an RFC with a misread verification suffix still passed the check digit, so nothing flagged it. This kind of error is why production uses C1.",
   "pr.results.m2a": "Misaligned address lines.",
   "pr.results.m2b": "As a vision model, Nova misaligns the address lines, leaves dates incomplete and misreads the CURP: it gets only 12–14% of documents fully right. As an LLM over OCR, it also sometimes mixes up the address lines.",
   "pr.results.m3a": "Small text in photos.",
   "pr.results.m3b": "Donut confuses CURP digits on the INE (30.6% exact CURPs) and gets no INE photo fully right. What probably limits it (not tested) is the 1280×960 input resolution.",
 
   // Despliegue
-  "pr.deploy.apiTitle": "API and proposed integration",
-  "pr.deploy.api1": "A FastAPI API (POST /extract) packaged in Docker. It processes in memory, stores no PDFs or values, and its logs carry no personal data; the tests check this.",
-  "pr.deploy.api2": "It comes with an integration guide for the FEA: the contract, what to do with each warning and how to deploy on AWS (ECS Fargate behind an ALB, or Lambda with a container image). It recommends C1 for production: about USD 4 per 1,000 registrations.",
+  "pr.deploy.prod1": "Since December 2026 it pre-fills registrations for the Government of Nayarit's Advanced Electronic Signature. It uses C1 (Qwen3-VL on Amazon Bedrock), the extractor that left no hidden errors in the evaluation. The person reviews and confirms the data.",
+  "pr.deploy.api1": "The repository includes the FastAPI API (POST /extract), packaged in Docker. It processes in memory, stores no PDFs or values, and its logs carry no personal data; the tests check this.",
+  "pr.deploy.api2": "It also includes the integration guide: the contract, what to do with each warning and options for deploying on AWS. Based on the evaluation, C1 costs about USD 4 per 1,000 registrations.",
   "pr.deploy.public1": "A Gradio demo with 6 preloaded fictitious people (all digital, all photos, all scans, INE with a different address, a surname typo, and an unseen proof-of-address layout) that also accepts your own PDFs.",
   "pr.deploy.public2": "It uses extractor A on CPU, with no paid services or telemetry, and is packaged for a Hugging Face Space.",
   "pr.deploy.figAlt": "The Gradio demo: a warning not to upload real documents, a picker of fictitious people and a gallery of their four documents",
@@ -133,8 +134,7 @@ window.I18N_EN = Object.assign(window.I18N_EN || {}, {
   "pr.lessons.li4a": "Review the errors, not just the average.",
   "pr.lessons.li4b": "Reviewing the test errors revealed two design flaws in the merge: ties in names were not flagged, and two digital PDFs were compared with fuzzy tolerance. Both were fixed and the change was documented.",
 
-  "pr.next.li1": "Measure on real documents, with a script that only reports aggregate metrics, and recalibrate the review threshold. So far only one real CURP and one real CSF have been tested, and all their fields were found and consistent.",
-  "pr.next.li2": "Verify the authenticity of the CSF through its SAT QR code. Today the system checks that the data is consistent, not that the document is authentic.",
+  "pr.next.li1": "Measure accuracy on real documents, with a script that only reports aggregate metrics, and recalibrate the review threshold.",
   "pr.next.li3": "More proof-of-address layouts and cases the generator does not simulate: glare on the INE's laminate, fingers covering text and folded documents.",
-  "pr.next.li4": "Authentication between the FEA and the API, and measuring latency in the cloud (current timings come from a desktop PC).",
+  "pr.next.li4": "Measure latency in the cloud; the timings on this page come from a desktop PC.",
 });

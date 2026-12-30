@@ -93,7 +93,7 @@
 
         <header class="case-header">
           <!-- Estado: badge--prod (status.prod) · badge--demo (status.demo) · badge--done (status.done) · badge--dev (status.dev) -->
-          <span class="badge badge--done" data-i18n="status.done">Terminado</span>
+          <span class="badge badge--prod" data-i18n="status.prod">En producción · Gobierno de Nayarit</span>
           <h1><span data-i18n="pr.title">Extracción de datos de documentos oficiales</span></h1>
           <p class="case-subtitle"><span data-i18n="pr.subtitle">Prellenar un formulario de alta desde CURP, INE, constancia fiscal y comprobante de domicilio, sin esconder errores.</span></p>
         </header>
@@ -106,7 +106,7 @@
             <dd data-i18n="pr.sum.problem">Para dar de alta a una persona en la Firma Electrónica Avanzada (FEA) se capturan a mano 14 datos que ya vienen en los 4 documentos que sube. El sistema los extrae, los valida y prellena el formulario; la persona solo revisa y confirma.</dd>
 
             <dt data-i18n="cs.sum.role">Rol</dt>
-            <dd data-i18n="pr.sum.role">Proyecto individual, de principio a fin: generador de datos sintéticos, extractores, evaluación, fine-tuning, API y demo.</dd>
+            <dd data-i18n="pr.sum.role">Proyecto individual, de principio a fin: generador de datos sintéticos, extractores, evaluación, fine-tuning, API, demo e integración en producción.</dd>
 
             <dt data-i18n="cs.sum.stack">Stack</dt>
             <dd>
@@ -118,7 +118,7 @@
             </dd>
 
             <dt data-i18n="cs.sum.status">Estado</dt>
-            <dd><span class="badge badge--done" data-i18n="status.done">Terminado</span></dd>
+            <dd><span class="badge badge--prod" data-i18n="status.prod">En producción · Gobierno de Nayarit</span></dd>
 
             <dt data-i18n="cs.sum.links">Links</dt>
             <dd class="summary-links">
@@ -207,7 +207,7 @@
         <!-- 4. Datos -->
         <section class="case-section prose" id="datos" aria-labelledby="h-datos">
           <h2 id="h-datos" data-i18n="cs.h.data">Datos</h2>
-          <p class="note" data-i18n="cs.syntheticNote">Este proyecto usa solo datos sintéticos. No se publican documentos reales ni datos personales.</p>
+          <p class="note" data-i18n="pr.data.note">Las cifras y los ejemplos de esta página salen solo de datos sintéticos, no del uso en producción. No se publican documentos reales ni datos personales.</p>
           <p data-i18n="pr.data.p1">Para no usar documentos reales, escribí un generador: personas ficticias, cada una con sus 4 documentos coherentes entre sí y su ground truth. Las plantillas están inspiradas en los documentos reales, pero no son réplicas: llevan marca de agua MUESTRA / SPECIMEN, no tienen logotipos ni elementos de seguridad y las empresas son ficticias.</p>
           <ul>
             <li><strong data-i18n="pr.data.li1a">Tres modalidades por documento:</strong> <span data-i18n="pr.data.li1b">PDF digital, escaneo y foto de celular (perspectiva, rotación, sombras, desenfoque y compresión JPEG).</span></li>
@@ -337,7 +337,7 @@
 
           <h3 data-i18n="cs.h.misses">Ejemplos de errores</h3>
           <ul>
-            <li><strong data-i18n="pr.results.m1a">Un error que pasa los validadores.</strong> <span data-i18n="pr.results.m1b">Con A, un RFC con la homoclave mal leída cumplió de todos modos el dígito verificador, así que nada lo marcó. Es el tipo de error que justifica recomendar C1 para producción.</span></li>
+            <li><strong data-i18n="pr.results.m1a">Un error que pasa los validadores.</strong> <span data-i18n="pr.results.m1b">Con A, un RFC con la homoclave mal leída cumplió de todos modos el dígito verificador, así que nada lo marcó. Es el tipo de error por el que en producción se usa C1.</span></li>
             <li><strong data-i18n="pr.results.m2a">Renglones del domicilio desalineados.</strong> <span data-i18n="pr.results.m2b">Como modelo de visión, Nova desalinea los renglones del domicilio, deja fechas incompletas y lee mal la CURP: completa solo 12–14% de los documentos. Como LLM sobre el OCR, a veces también confunde los renglones del domicilio.</span></li>
             <li><strong data-i18n="pr.results.m3a">Texto chico en fotos.</strong> <span data-i18n="pr.results.m3b">Donut confunde dígitos de la CURP en la INE (30.6% de CURPs exactas) y no completa ninguna foto de INE. Lo que probablemente lo limita (no se probó) es la resolución de entrada, de 1280×960.</span></li>
           </ul>
@@ -348,9 +348,10 @@
           <h2 id="h-despliegue" data-i18n="cs.h.deployment">Despliegue</h2>
           <div class="compare">
             <div>
-              <h3 data-i18n="pr.deploy.apiTitle">API e integración propuesta</h3>
-              <p data-i18n="pr.deploy.api1">Una API en FastAPI (POST /extract) empaquetada en Docker. Procesa en memoria, no guarda PDFs ni valores, y sus logs no llevan datos personales; las pruebas lo comprueban.</p>
-              <p data-i18n="pr.deploy.api2">Viene con una guía de integración con la FEA: el contrato, qué hacer con cada advertencia y cómo desplegar en AWS (ECS Fargate detrás de un ALB, o Lambda con imagen de contenedor). Recomienda C1 para producción: unos 4 USD por cada 1,000 altas.</p>
+              <h3 data-i18n="cs.h.prod">En producción</h3>
+              <p data-i18n="pr.deploy.prod1">Desde diciembre de 2026 prellena el alta de la Firma Electrónica Avanzada del Gobierno de Nayarit. Usa C1 (Qwen3-VL en Amazon Bedrock), el extractor que no dejó errores ocultos en la evaluación. La persona revisa y confirma los datos.</p>
+              <p data-i18n="pr.deploy.api1">El repositorio trae la API en FastAPI (POST /extract), empaquetada en Docker. Procesa en memoria, no guarda PDFs ni valores, y sus logs no llevan datos personales; las pruebas lo comprueban.</p>
+              <p data-i18n="pr.deploy.api2">También trae la guía de integración: el contrato, qué hacer con cada advertencia y opciones para desplegar en AWS. Según la evaluación, C1 cuesta unos 4 USD por cada 1,000 altas.</p>
             </div>
             <div>
               <h3 data-i18n="cs.h.public">Versión pública</h3>
@@ -378,10 +379,9 @@
           </ul>
           <h3 data-i18n="cs.h.next">Siguientes pasos</h3>
           <ul>
-            <li data-i18n="pr.next.li1">Medir con documentos reales, con un script que solo reporta métricas agregadas, y recalibrar el umbral de revisión. Hasta ahora solo se probaron una CURP y una CSF reales, y todos sus campos salieron encontrados y coherentes.</li>
-            <li data-i18n="pr.next.li2">Verificar la autenticidad de la CSF con su código QR del SAT. Hoy el sistema revisa que los datos sean coherentes, no que el documento sea auténtico.</li>
+            <li data-i18n="pr.next.li1">Medir la exactitud con documentos reales, con un script que solo reporta métricas agregadas, y recalibrar el umbral de revisión.</li>
             <li data-i18n="pr.next.li3">Más diseños de comprobante y casos que el generador no simula: reflejos en la mica de la INE, dedos que tapan texto y documentos doblados.</li>
-            <li data-i18n="pr.next.li4">Autenticación entre la FEA y la API, y medir la latencia en la nube (los tiempos actuales son de una PC de escritorio).</li>
+            <li data-i18n="pr.next.li4">Medir la latencia en la nube; los tiempos de esta página son de una PC de escritorio.</li>
           </ul>
         </section>
 
