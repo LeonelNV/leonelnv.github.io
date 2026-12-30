@@ -24,12 +24,12 @@ window.I18N_EN = {
   "exp2.title": "Frontend Developer",
   "exp2.dates": "Jan 2025 – Feb 2026",
   "exp2.b1": "Built web interfaces with Nuxt, Vue, JavaScript and Tailwind CSS.",
-  "exp2.b2": "Managed and maintained databases for the team's applications.",
 
   "exp1.title": "Full-Stack Developer – Advanced Electronic Signature",
   "exp1.dates": "Mar 2026 – Present",
-  "exp1.b1": "Designed, developed, maintained, documented and administered the Advanced Electronic Signature platform for the State of Nayarit, along with its related applications and services.",
+  "exp1.b1": "Sole developer of the State of Nayarit's Advanced Electronic Signature platform and its related services, end to end: from design to production operations.",
   "exp1.b2": "Designed the systems' architecture on AWS across all components: infrastructure, databases, storage and deployment.",
+  "exp1.b5": "Integrated AI solutions into production, such as data extraction from official documents.",
   "exp1.b3": "Managed development and production environments and version control, on a stack built on Nuxt, Vue and Node.js, among other technologies.",
   "exp1.b4": "Trained staff and end users.",
 
